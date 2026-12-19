@@ -6,10 +6,12 @@ Engineering skills come from [addyosmani/agent-skills](https://github.com/addyos
 
 | Source | Commit | License | Files vendored |
 |---|---|---|---|
-| [cuellarfr/design-skills](https://github.com/cuellarfr/design-skills) | `7e25e66` | MIT | 23 |
-| [gabros20/design-skill](https://github.com/gabros20/design-skill) | `1567f1c` | MIT | 17 |
-| [mblode/agent-skills](https://github.com/mblode/agent-skills) | `f95cf3b` | MIT | 12 |
+| [cuellarfr/design-skills](https://github.com/cuellarfr/design-skills) | `7e25e66` | MIT | 34 |
+| [gabros20/design-skill](https://github.com/gabros20/design-skill) | `1567f1c` | MIT | 20 |
+| [mblode/agent-skills](https://github.com/mblode/agent-skills) | `f95cf3b` | MIT | 15 |
 | [claudiusararu/unslop-ui-skill](https://github.com/claudiusararu/unslop-ui-skill) | `f954aaf` | MIT | 1 |
+| [Paldom/design-system-skills](https://github.com/Paldom/design-system-skills) | `b6e3b65` | MIT | 2 |
+| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | `04977e1` | MIT | 1 |
 
 ## Files by source
 
@@ -40,6 +42,17 @@ Engineering skills come from [addyosmani/agent-skills](https://github.com/addyos
 | `skills/design-ops/references/design-qa.md` | `skills/design-handoff/references/design-qa.md` |
 | `skills/design-ops/references/documentation-standards.md` | `skills/design-handoff/references/documentation-standards.md` |
 | `skills/design-ops/templates/handoff-checklist-template.md` | `skills/design-handoff/templates/handoff-checklist-template.md` |
+| `skills/ux-research/references/usability-testing-guide.md` | `skills/usability-testing/references/usability-testing-guide.md` |
+| `skills/ux-research/templates/usability-test-plan-template.md` | `skills/usability-testing/templates/usability-test-plan-template.md` |
+| `skills/ux-research/templates/screener-template.md` | `skills/usability-testing/templates/screener-template.md` |
+| `skills/ux-research/templates/findings-report-template.md` | `skills/usability-testing/templates/findings-report-template.md` |
+| `skills/interaction-design/references/motion-principles.md` | `skills/motion-and-feedback/references/motion-principles.md` |
+| `skills/interaction-design/references/microinteractions.md` | `skills/motion-and-feedback/references/microinteractions.md` |
+| `skills/interaction-design/templates/microinteraction-spec-template.md` | `skills/motion-and-feedback/templates/microinteraction-spec-template.md` |
+| `skills/design-systems/references/component-hierarchy.md` | `skills/component-spec/references/component-hierarchy.md` |
+| `skills/design-systems/references/pattern-documentation.md` | `skills/component-spec/references/pattern-documentation.md` |
+| `skills/design-systems/references/governance-and-maintenance.md` | `skills/component-spec/references/governance-and-maintenance.md` |
+| `skills/design-systems/templates/component-spec-template.md` | `skills/component-spec/templates/component-spec-template.md` |
 
 ### gabros20/design-skill (MIT)
 
@@ -62,6 +75,9 @@ Engineering skills come from [addyosmani/agent-skills](https://github.com/addyos
 | `skills/design/references/content.md` | `skills/content-and-microcopy/references/content.md` |
 | `skills/design/references/critique.md` | `skills/design-critique/references/critique.md` |
 | `skills/design/references/handoff.md` | `skills/design-handoff/references/handoff.md` |
+| `skills/design/references/forms.md` | `skills/form-design/references/forms.md` |
+| `skills/design/references/motion.md` | `skills/motion-and-feedback/references/motion.md` |
+| `skills/design/references/choreography.md` | `skills/motion-and-feedback/references/choreography.md` |
 
 ### mblode/agent-skills (MIT)
 
@@ -79,9 +95,25 @@ Engineering skills come from [addyosmani/agent-skills](https://github.com/addyos
 | `skills/ui-verification/probes/theme-locale-matrix.md` | `skills/design-critique/references/probes/theme-locale-matrix.md` |
 | `skills/ui-verification/probes/viewport-stress.md` | `skills/design-critique/references/probes/viewport-stress.md` |
 | `skills/ui-verification/probes/web-vitals.md` | `skills/design-critique/references/probes/web-vitals.md` |
+| `skills/ui-design/guidelines/form-controls.md` | `skills/form-design/references/form-controls.md` |
+| `skills/ui-design/guidelines/tables.md` | `skills/data-display/references/tables.md` |
+| `skills/ui-design/guidelines/dashboards.md` | `skills/data-display/references/dashboards.md` |
 
 ### claudiusararu/unslop-ui-skill (MIT)
 
 | Source path | Used in |
 |---|---|
 | `TELLS.md` | `references/ai-design-tells.md` |
+
+### Paldom/design-system-skills (MIT)
+
+| Source path | Used in |
+|---|---|
+| `skills/ui-deslop/references/tells.md` | `skills/ui-deslop/references/measured-tells.md` |
+| `skills/ui-deslop/scripts/slop_scan.py` | `skills/ui-deslop/scripts/slop_scan.py` |
+
+### Nutlope/hallmark (MIT)
+
+| Source path | Used in |
+|---|---|
+| `skills/hallmark/references/data-viz.md` | `skills/data-display/references/data-viz.md` |
