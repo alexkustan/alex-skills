@@ -62,3 +62,13 @@ The design workflow is `DEFINE → STRUCTURE → DESIGN → VERIFY`.
 - Update README links and templates when adding or renaming skills.
 - Run `node scripts/validate-skills.mjs` before considering a change complete.
 - Do not add credentials, private customer data, or sensitive personal information.
+
+
+## Vendored upstream skills
+
+The Addy Osmani engineering pack is maintained as third-party content:
+- Preserve upstream attribution and the MIT license in `third_party/addyosmani/LICENSE`.
+- Do not silently rewrite upstream skill instructions as if they were locally authored.
+- Keep upstream skill paths and their relative support files intact.
+- Make local workflow changes in separately named skills or clearly documented local overlays.
+- When syncing upstream, record the source commit in `THIRD_PARTY.md`, review diffs, and run the validator.
