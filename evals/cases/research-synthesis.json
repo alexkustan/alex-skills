@@ -1,0 +1,51 @@
+{
+  "skill_name": "research-synthesis",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Synthesize these interview notes into themes, insights, and opportunity statements with counts",
+        "top_k": 1
+      },
+      {
+        "prompt": "Here is a pile of tickets and interview notes, synthesize the themes and say how confident we can be in each",
+        "top_k": 1
+      },
+      {
+        "prompt": "Synthesize the public voice of customer from reviews and forums into themes of unmet needs and switching triggers",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Plan the interviews we should run next",
+        "owner": "discovery-interviews"
+      },
+      {
+        "prompt": "Write the usability test findings report",
+        "owner": "usability-testing"
+      },
+      {
+        "prompt": "Build an opportunity solution tree for the outcome",
+        "owner": "opportunity-solution-tree"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Synthesize the research in notes.md.",
+      "expected_output": "Coded observations, themes with counts, insights, opportunities, and gaps",
+      "files": [
+        "research-synthesis/notes.md"
+      ],
+      "expectations": [
+        "Observations are separated from interpretation and from the ops manager's opinion (smarter routing), which is treated as a hypothesis and not evidence",
+        "Themes are counted by participants and tickets (for example, 2 of 3 dispatchers rebuild in a spreadsheet; 11 of 40 tickets) without turning a tiny sample into percentages",
+        "The contradicting view (P3 says auto-schedule is fine and the problem is late technicians) is reported and not smoothed over",
+        "Opportunity statements are written as needs in the customer's words with no solution inside",
+        "A list of what the research does not show is included and no quote or count is invented"
+      ]
+    }
+  ]
+}

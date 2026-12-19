@@ -1,6 +1,6 @@
 # Third-Party Material
 
-This library vendors reference files from other open-source design skill packs. Each vendored file carries a header comment naming its source, commit, and license, and is copied unmodified apart from that line (one exception: `skills/responsive-layout/references/make-responsive.md` had two dead relative links reduced to plain text, noted in its header). Full license texts are in `third_party/<owner>-<repo>/LICENSE`. The per-file table is `third_party/provenance.tsv`.
+This library vendors reference files from other open-source skill packs. The ten product skills are adapted (not just copied) from a CC BY-NC-SA 4.0 source; see `third_party/deanpeters-Product-Manager-Skills/NOTICE.md`. Each vendored file carries a header comment naming its source, commit, and license, and is copied unmodified apart from that line (one exception: `skills/responsive-layout/references/make-responsive.md` had two dead relative links reduced to plain text, noted in its header). Full license texts are in `third_party/<owner>-<repo>/LICENSE`. The per-file table is `third_party/provenance.tsv`.
 
 Engineering skills come from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT).
 
@@ -12,6 +12,7 @@ Engineering skills come from [addyosmani/agent-skills](https://github.com/addyos
 | [claudiusararu/unslop-ui-skill](https://github.com/claudiusararu/unslop-ui-skill) | `f954aaf` | MIT | 1 |
 | [Paldom/design-system-skills](https://github.com/Paldom/design-system-skills) | `b6e3b65` | MIT | 2 |
 | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | `04977e1` | MIT | 1 |
+| [deanpeters/Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills) | `222e27f` | CC-BY-NC-SA-4.0 | 24 |
 
 ## Files by source
 
@@ -117,3 +118,32 @@ Engineering skills come from [addyosmani/agent-skills](https://github.com/addyos
 | Source path | Used in |
 |---|---|
 | `skills/hallmark/references/data-viz.md` | `skills/data-display/references/data-viz.md` |
+
+### deanpeters/Product-Manager-Skills (CC-BY-NC-SA-4.0)
+
+| Source path | Used in |
+|---|---|
+| `skills/problem-framing-canvas/template.md` | `skills/problem-framing/references/problem-framing-canvas-template.md` |
+| `skills/problem-framing-canvas/examples/sample.md` | `skills/problem-framing/references/problem-framing-canvas-example.md` |
+| `skills/problem-statement/template.md` | `skills/problem-framing/references/problem-statement-template.md` |
+| `skills/problem-statement/examples/sample.md` | `skills/problem-framing/references/problem-statement-example.md` |
+| `skills/jobs-to-be-done/template.md` | `skills/jobs-to-be-done/references/jobs-to-be-done-template.md` |
+| `skills/jobs-to-be-done/examples/sample.md` | `skills/jobs-to-be-done/references/jobs-to-be-done-example.md` |
+| `skills/proto-persona/template.md` | `skills/jobs-to-be-done/references/proto-persona-template.md` |
+| `skills/proto-persona/examples/sample.md` | `skills/jobs-to-be-done/references/proto-persona-example.md` |
+| `skills/opportunity-solution-tree/template.md` | `skills/opportunity-solution-tree/references/opportunity-solution-tree-template.md` |
+| `skills/opportunity-solution-tree/examples/sample.md` | `skills/opportunity-solution-tree/references/opportunity-solution-tree-example.md` |
+| `skills/assumption-mapping/template.md` | `skills/assumption-testing/references/assumption-mapping-template.md` |
+| `skills/assumption-mapping/examples/sample.md` | `skills/assumption-testing/references/assumption-mapping-example.md` |
+| `skills/pol-probe/template.md` | `skills/assumption-testing/references/pol-probe-template.md` |
+| `skills/pol-probe/examples/sample.md` | `skills/assumption-testing/references/pol-probe-example.md` |
+| `skills/research-synthesis/template.md` | `skills/research-synthesis/references/research-synthesis-template.md` |
+| `skills/voice-of-customer-miner/template.md` | `skills/research-synthesis/references/voice-of-customer-template.md` |
+| `skills/voice-of-customer-miner/examples/sample.md` | `skills/research-synthesis/references/voice-of-customer-example.md` |
+| `skills/user-story-mapping/template.md` | `skills/user-story-mapping/references/user-story-mapping-template.md` |
+| `skills/user-story-mapping/examples/sample.md` | `skills/user-story-mapping/references/user-story-mapping-example.md` |
+| `skills/user-story-splitting/template.md` | `skills/user-story-splitting/references/user-story-splitting-template.md` |
+| `skills/user-story-splitting/examples/sample.md` | `skills/user-story-splitting/references/user-story-splitting-example.md` |
+| `skills/now-next-later-roadmap/template.md` | `skills/now-next-later-roadmap/references/now-next-later-template.md` |
+| `skills/now-next-later-roadmap/examples/sample.md` | `skills/now-next-later-roadmap/references/now-next-later-example.md` |
+| `skills/research-synthesis/examples/sample.md` | `skills/research-synthesis/references/research-synthesis-example.md` |

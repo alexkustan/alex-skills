@@ -41,6 +41,7 @@ Pick this when there's a repeatable workflow you'd otherwise re-explain every ti
 - `/webperf` → wraps `web-performance-auditor` for performance-focused audits on web apps
 - `/a11y` → wraps `accessibility-auditor` for WCAG 2.2 AA audits
 - `/critique` → runs the `design-critique` skill in the main session, and can spawn `design-reviewer` for an independent pass in a fresh context
+- `/discover` → runs the product-lane skills in the main session (problem framing through assumption testing) and `design-brief` for UI work; `/prioritize` → `prioritization`; `/roadmap` → `now-next-later-roadmap`
 - `/handoff` → runs `component-spec` and `design-handoff` after a PASS; `/deslop` → runs `ui-deslop`
 
 `/review` and `/test` are not persona wrappers. They run the `code-review-and-quality` and `test-driven-development` skills in the main session, where the conversation's context is. To get `code-reviewer` or `test-engineer` in a fresh context, invoke the persona directly or run `/ship`.

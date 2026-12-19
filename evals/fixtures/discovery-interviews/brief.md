@@ -1,0 +1,1 @@
+We are considering an invoicing tool for freelance designers. The founder believes freelancers hate chasing late payments and would pay $15 a month to automate it. We have access to a Slack community of 400 freelancers and 5 friends who freelance. We have two weeks and want to decide whether to build.

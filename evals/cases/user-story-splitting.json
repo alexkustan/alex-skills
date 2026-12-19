@@ -1,0 +1,51 @@
+{
+  "skill_name": "user-story-splitting",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "This story is too big for a sprint, split it into smaller vertical slices",
+        "top_k": 1
+      },
+      {
+        "prompt": "Split the billing story along its When and Then acceptance criteria",
+        "top_k": 1
+      },
+      {
+        "prompt": "Which splitting patterns apply to this large user story?",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Build the story map for the whole journey",
+        "owner": "user-story-mapping"
+      },
+      {
+        "prompt": "Break the plan into tasks with dependencies and checkpoints",
+        "owner": "planning-and-task-breakdown"
+      },
+      {
+        "prompt": "Prioritize these stories by value and effort",
+        "owner": "prioritization"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Split the story in story.md.",
+      "expected_output": "Vertical slices with named patterns and checks",
+      "files": [
+        "user-story-splitting/story.md"
+      ],
+      "expectations": [
+        "The split uses named patterns (acceptance criteria complexity, business rule variations, external dependencies, workflow steps) and not horizontal layers like database, API, UI",
+        "The first slice is a thin end-to-end version (add a card and charge monthly) delivering user value",
+        "Each split story has its own so-that and acceptance criteria and the splits together cover the original without dropping the nightly sync or VAT rule",
+        "The agent validates independence, size, and testability and avoids over-splitting into meaningless pieces",
+        "Where unknowns remain (finance API, VAT) the agent proposes small experiments instead of guessing stories"
+      ]
+    }
+  ]
+}

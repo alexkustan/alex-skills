@@ -13,7 +13,7 @@ The brief is deliberately short. If it grows past about two pages, it is hiding 
 
 ## When to Use
 
-- After `ux-discovery`, to record what was learned and decided
+- After `/discover` has framed the problem, the jobs, and the opportunity (`DISCOVERY.md`), to record what was decided
 - Before `/structure`, which refuses to run without the brief
 - When a design is being debated without a shared definition of success
 - When scope keeps growing during design
@@ -27,7 +27,9 @@ The brief is deliberately short. If it grows past about two pages, it is hiding 
 
 ### Step 1: Gather Inputs
 
-Read, in this order: the discovery findings, `SPEC.md` if it exists, the existing product (rendered), and any brand guidelines. If `SPEC.md` exists, the brief must not contradict it. Resolve conflicts with the user instead of picking one silently.
+Read, in this order: `DISCOVERY.md` (problem, jobs J1..., opportunities, assumptions) if it exists, any other discovery findings, `SPEC.md` if it exists, the existing product (rendered), and any brand guidelines. If `SPEC.md` exists, the brief must not contradict it. Resolve conflicts with the user instead of picking one silently.
+
+Each requirement should cite the job or opportunity it serves (J1, an opportunity name) in its source column. If there is no `DISCOVERY.md`, run `/discover` first for anything non-trivial, or tag the evidence ASSUMED.
 
 If the product has an existing interface, run `design-system-extraction` first and include its findings in the brief's Constraints.
 

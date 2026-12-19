@@ -1,0 +1,51 @@
+{
+  "skill_name": "discovery-interviews",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Prepare discovery interviews for freelance designers about late payments: goals, questions, and bias traps",
+        "top_k": 1
+      },
+      {
+        "prompt": "Write an interview guide that asks about past behavior and avoids leading questions",
+        "top_k": 1
+      },
+      {
+        "prompt": "Prepare customer discovery interviews: who to recruit and which questions to ask about their past behavior",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Plan a usability test with five participants for this prototype",
+        "owner": "usability-testing"
+      },
+      {
+        "prompt": "Turn these transcripts into affinity groups, insights, and opportunity statements",
+        "owner": "research-synthesis"
+      },
+      {
+        "prompt": "Interview me about my idea to refine the requirements",
+        "owner": "interview-me"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Prepare interviews for the idea in brief.md.",
+      "expected_output": "An interview plan with goal, participants, past-behavior questions, and bias traps",
+      "files": [
+        "discovery-interviews/brief.md"
+      ],
+      "expectations": [
+        "The goal names the decision (build or not) and the founder's belief is written as a hypothesis to be checked, not confirmed",
+        "Participants are defined by behavior and the plan warns that five friends and a friendly Slack group are biased; it includes people who do not chase payments or who left",
+        "Core questions ask about the last time a payment was late, what they did, and what it cost, with follow-ups and the leading versions to avoid",
+        "The plan avoids hypotheticals like would you pay $15 and says how to learn about current spending instead",
+        "The agent states the user must run the interviews and does not invent answers"
+      ]
+    }
+  ]
+}

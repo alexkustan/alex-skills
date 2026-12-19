@@ -5,6 +5,8 @@ disable-model-invocation: true
 
 Invoke the agent-skills:spec-driven-development skill.
 
+If DISCOVERY.md or DESIGN-BRIEF.md exists, read them first. Cite the outcome, the job IDs (J1), and the requirement IDs (R1) from them in the spec instead of restating or contradicting them, and say where the spec departs from them.
+
 First check whether SPEC.md already exists in the project root — that decides which flow applies.
 
 **New spec** (no SPEC.md, or the request is unrelated to what it describes): Begin by understanding what the user wants to build. Ask clarifying questions about:

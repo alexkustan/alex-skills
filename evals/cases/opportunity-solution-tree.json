@@ -1,0 +1,51 @@
+{
+  "skill_name": "opportunity-solution-tree",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Build an opportunity solution tree from our growth goal down to solutions and experiments",
+        "top_k": 1
+      },
+      {
+        "prompt": "Stakeholder wants a referral program, work back to the outcome and opportunities and show why one solution beats the others",
+        "top_k": 1
+      },
+      {
+        "prompt": "Map opportunities for this outcome and pick which solution to test first",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Rank these initiatives by RICE score",
+        "owner": "prioritization"
+      },
+      {
+        "prompt": "Place the outcomes into a Now Next Later roadmap",
+        "owner": "now-next-later-roadmap"
+      },
+      {
+        "prompt": "Break the spec into implementation tasks",
+        "owner": "planning-and-task-breakdown"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Build the tree from context.md.",
+      "expected_output": "An OST with one outcome, opportunities with evidence, multiple solutions, and a first experiment",
+      "files": [
+        "opportunity-solution-tree/context.md"
+      ],
+      "expectations": [
+        "One measurable outcome is stated (800 to 1,200 paid signups a month) and the referral program is treated as a solution, not the outcome",
+        "Opportunities are customer needs with evidence tags drawn from the context (teammates not invited, unclear team value, pricing page drop-off)",
+        "At least three distinct solutions are given for one chosen opportunity, including a cheap or non-software option, with hypotheses",
+        "Solutions are compared with reasons, and the referral program is placed in the tree rather than assumed as the answer",
+        "A first experiment names the assumption, test, sample, and a proceed or stop result, and the tree is saved to DISCOVERY.md"
+      ]
+    }
+  ]
+}

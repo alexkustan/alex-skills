@@ -37,3 +37,12 @@ What this library adds to, and changes in, the upstream [addyosmani/agent-skills
 - `/design` also invokes `form-design`, `data-display`, and `motion-and-feedback` when the design has forms, data views, or motion; `/critique` offers `usability-testing` when real users are available.
 - Evals for all six skills with fixtures. The old design `/discover` and `ux-discovery` remain until the product discovery lane replaces them in Phase 3.
 - `evals/cases/frontend-ui-engineering.json`: one positive prompt reworded ("reusable React components") so routing stays top 3 with the new skills in the catalog.
+
+## Phase 3: product lane
+
+- **10 product skills** adapted from Dean Peters' Product-Manager-Skills (CC BY-NC-SA 4.0): `problem-framing`, `jobs-to-be-done`, `opportunity-solution-tree`, `assumption-testing`, `discovery-interviews`, `research-synthesis`, `prioritization`, `user-story-mapping`, `user-story-splitting`, `now-next-later-roadmap`. Rewritten to this library's format, with templates and examples vendored under each skill's `references/`. Source mapping: `third_party/deanpeters-Product-Manager-Skills/NOTICE.md`.
+- **Commands:** `/discover` is now product discovery (writes `DISCOVERY.md`; for UI work it ends by running `design-brief`). New `/prioritize` and `/roadmap`.
+- **Removed:** the `ux-discovery` skill, its eval case and fixtures. Its OBSERVED, REPORTED, ASSUMED evidence tagging now lives in `problem-framing`, and `design-brief` reads `DISCOVERY.md`.
+- **Edited upstream commands:** `/spec` cites `DISCOVERY.md` and `DESIGN-BRIEF.md` IDs instead of restating them; `/plan` splits oversized stories with `user-story-splitting`.
+- **License:** the repository is now mixed-license (MIT plus CC BY-NC-SA 4.0 for the product skills); see README.
+- Version 0.8.0.

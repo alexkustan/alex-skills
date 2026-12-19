@@ -1,0 +1,51 @@
+{
+  "skill_name": "user-story-mapping",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Build a user story map for this persona: activities, steps, tasks, and the smallest first release",
+        "top_k": 1
+      },
+      {
+        "prompt": "Map the whole journey as activities, steps, and tasks so we can see gaps before building",
+        "top_k": 1
+      },
+      {
+        "prompt": "Turn this flat backlog into a story map and decide the smallest first release",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Draw the screen-level user flow with error paths",
+        "owner": "user-flow-mapping"
+      },
+      {
+        "prompt": "Split this one story into smaller stories",
+        "owner": "user-story-splitting"
+      },
+      {
+        "prompt": "Lay out the roadmap by confidence horizons",
+        "owner": "now-next-later-roadmap"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Map the journey in context.md and slice a first release.",
+      "expected_output": "A story map with backbone, steps, tasks, and outcome slices",
+      "files": [
+        "user-story-mapping/context.md"
+      ],
+      "expectations": [
+        "A backbone of ordered activities (book room, invite, order catering, confirm, change) is given with small ranges of steps and tasks",
+        "Slices are named for outcomes (for example, Maya has a confirmed room and catering) and not for sprints or dates",
+        "Alternatives and failure rows (double booking, unconfirmed catering, last-minute change) appear under the backbone",
+        "Activities stay on the map when a lane is empty and the Now lane can be walked end to end",
+        "The map is saved to DISCOVERY.md and no stories are written for the parts the Now slice does not cover"
+      ]
+    }
+  ]
+}

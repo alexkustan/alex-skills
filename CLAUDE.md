@@ -10,7 +10,7 @@ This is Alex Kustan's skill library (`alexkustan/alex-skills`): Addy Osmani's ag
 skills/       → Core skills (SKILL.md per directory)
 agents/       → Reusable agent personas (code-reviewer, test-engineer, security-auditor, web-performance-auditor, accessibility-auditor, design-reviewer)
 hooks/        → Session lifecycle hooks
-.claude/commands/ → Slash commands (/spec, /plan, /build, /test, /review, /code-simplify, /ship; plus the /webperf and /a11y specialist audits, and the design lane /discover, /structure, /design, /critique, /handoff, /deslop)
+.claude/commands/ → Slash commands (/spec, /plan, /build, /test, /review, /code-simplify, /ship; plus the /webperf and /a11y specialist audits, and the design lane /discover, /prioritize, /roadmap, /structure, /design, /critique, /handoff, /deslop)
 references/   → Supplementary checklists (testing, performance, security, accessibility, observability)
 evals/        → Skill eval cases + framework (see evals/README.md)
 docs/         → Setup guides for different tools
@@ -18,7 +18,8 @@ docs/         → Setup guides for different tools
 
 ## Skills by Phase
 
-**Design:** ux-discovery, design-brief, design-system-extraction, user-flow-mapping, information-architecture, interaction-states, visual-direction, design-tokens, responsive-layout, content-and-microcopy, design-critique, usability-testing, component-spec, design-handoff, form-design, data-display, motion-and-feedback, ui-deslop (commands: /discover, /structure, /design, /critique, /handoff, /deslop; artifacts: DESIGN-BRIEF.md, DESIGN.md)
+**Product:** problem-framing, jobs-to-be-done, opportunity-solution-tree, assumption-testing, discovery-interviews, research-synthesis, prioritization, user-story-mapping, user-story-splitting, now-next-later-roadmap (commands: /discover, /prioritize, /roadmap; artifact: DISCOVERY.md; licensed CC-BY-NC-SA-4.0)
+**Design:** design-brief, design-system-extraction, user-flow-mapping, information-architecture, interaction-states, visual-direction, design-tokens, responsive-layout, content-and-microcopy, design-critique, usability-testing, component-spec, design-handoff, form-design, data-display, motion-and-feedback, ui-deslop (commands: /structure, /design, /critique, /handoff, /deslop; artifacts: DESIGN-BRIEF.md, DESIGN.md)
 **Define:** interview-me, idea-refine, spec-driven-development, constraint-driven-development
 **Plan:** planning-and-task-breakdown
 **Build:** incremental-implementation, test-driven-development, context-engineering, source-driven-development, doubt-driven-development, frontend-ui-engineering, api-and-interface-design

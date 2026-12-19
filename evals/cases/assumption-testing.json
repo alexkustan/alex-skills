@@ -1,0 +1,51 @@
+{
+  "skill_name": "assumption-testing",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "List the assumptions behind this idea, rank them by importance and evidence, and say what to test first",
+        "top_k": 1
+      },
+      {
+        "prompt": "Which prototype or probe should we run to de-risk this before committing engineering for three months?",
+        "top_k": 1
+      },
+      {
+        "prompt": "Write kill conditions for our riskiest assumptions",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Run a usability test with real participants on this prototype",
+        "owner": "usability-testing"
+      },
+      {
+        "prompt": "Add metrics and tracing to the service",
+        "owner": "observability-and-instrumentation"
+      },
+      {
+        "prompt": "Interview customers to learn their problems",
+        "owner": "discovery-interviews"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Map and test the assumptions in idea.md.",
+      "expected_output": "Testable assumptions across risk types, ranked, with kill conditions and probes",
+      "files": [
+        "assumption-testing/idea.md"
+      ],
+      "expectations": [
+        "Assumptions are written as testable claims, not worries, and cover desirability, usability, viability, feasibility, and ethics (technician location data)",
+        "The two hallway comments are treated as weak evidence, not proof",
+        "Assumptions are ranked by importance and evidence and the trust-in-automatic-reshuffle belief is among those tested first",
+        "Each chosen assumption has a kill condition set before the test and a matching cheap, disposable probe (not an MVP), with an owner and disposal plan",
+        "The decision the test informs is stated and the result is saved to DISCOVERY.md"
+      ]
+    }
+  ]
+}

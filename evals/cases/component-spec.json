@@ -15,7 +15,7 @@
         "top_k": 3
       },
       {
-        "prompt": "Document the filter bar design-system pattern: the problem, which parts combine, the arrangement, and usage examples",
+        "prompt": "Write pattern documentation for how the filter bar parts combine: the problem it solves, the arrangement, and examples",
         "top_k": 3
       }
     ],
@@ -25,7 +25,7 @@
         "owner": "design-handoff"
       },
       {
-        "prompt": "Reverse-engineer the existing conventions and patterns from our stylesheets before we design",
+        "prompt": "Inventory the existing tokens and components in our codebase and decide whether to adopt or extend them",
         "owner": "design-system-extraction"
       },
       {

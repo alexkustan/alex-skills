@@ -1,0 +1,51 @@
+{
+  "skill_name": "problem-framing",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Sales wants a reporting dashboard and churn is up, frame the actual problem before we build anything",
+        "top_k": 1
+      },
+      {
+        "prompt": "Reframe this stakeholder feature request into a problem statement and a How Might We question",
+        "top_k": 1
+      },
+      {
+        "prompt": "Look inward and outward at this problem: who has it, who is left out, and what are our assumptions?",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Write a spec for the reporting dashboard",
+        "owner": "spec-driven-development"
+      },
+      {
+        "prompt": "Map the screens and navigation for the app",
+        "owner": "information-architecture"
+      },
+      {
+        "prompt": "Why does this function crash on null input?",
+        "owner": "debugging-and-error-recovery"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Use request.md and frame the problem.",
+      "expected_output": "A solution-free problem framing with evidence tags and an HMW question",
+      "files": [
+        "problem-framing/request.md"
+      ],
+      "expectations": [
+        "The agent does not accept the dashboard as the problem and restates it as a user problem (the Excel exports and 6% report usage suggest customers need data in their own tools or have not found reports)",
+        "Facts are tagged OBSERVED, REPORTED, or ASSUMED, and churn caused by missing reporting is marked as unverified because nobody has talked to churned customers",
+        "The agent looks inward (the Sales request is a solution and may reflect Sales' needs) and outward (who experiences it, who else, who is left out including churned customers)",
+        "A restatement and a How Might We question are written without naming a dashboard or any feature",
+        "The agent lists what to learn next (churned customer interviews) and saves the result to DISCOVERY.md"
+      ]
+    }
+  ]
+}

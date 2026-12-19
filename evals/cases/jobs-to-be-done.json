@@ -1,0 +1,51 @@
+{
+  "skill_name": "jobs-to-be-done",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "What jobs are freelance bookkeepers trying to get done, with their pains and gains?",
+        "top_k": 1
+      },
+      {
+        "prompt": "Write the functional, social, and emotional jobs for this customer segment and rank which are underserved",
+        "top_k": 1
+      },
+      {
+        "prompt": "Create a proto-persona for this user so the team shares one picture",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Rank these features with RICE",
+        "owner": "prioritization"
+      },
+      {
+        "prompt": "Draw the user flow for the receipt upload screen",
+        "owner": "user-flow-mapping"
+      },
+      {
+        "prompt": "Write interview questions to learn about their problems",
+        "owner": "discovery-interviews"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Analyze the jobs for the segment in notes.md.",
+      "expected_output": "Solution-free jobs with pains, gains, and ranking",
+      "files": [
+        "jobs-to-be-done/notes.md"
+      ],
+      "expectations": [
+        "Jobs are written solution-free (for example, get receipts and ledger entries correct each month), not as features such as a receipt app",
+        "Functional, social (look reliable to clients), and emotional (feel in control) jobs are all present and distinct",
+        "Pains and gains cite the notes (weekend lost to re-typing, clients never installed the app) or are tagged as assumptions",
+        "Jobs are ranked by importance and how underserved they are, and each job gets an ID such as J1",
+        "Any persona is labeled a hypothesis, tied to behavior, and not presented as validated"
+      ]
+    }
+  ]
+}

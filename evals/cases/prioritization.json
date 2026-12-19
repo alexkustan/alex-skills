@@ -1,0 +1,51 @@
+{
+  "skill_name": "prioritization",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Rank these candidate features with a method that fits our stage and explain the order",
+        "top_k": 1
+      },
+      {
+        "prompt": "The CEO wants the mobile app first, help me prioritize the backlog with evidence",
+        "top_k": 1
+      },
+      {
+        "prompt": "Which prioritization framework fits us, RICE or ICE, and what are the payback numbers for the paid features?",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Turn the ranked list into a Now Next Later roadmap",
+        "owner": "now-next-later-roadmap"
+      },
+      {
+        "prompt": "Split this large story into smaller ones",
+        "owner": "user-story-splitting"
+      },
+      {
+        "prompt": "Break the chosen feature into implementation tasks",
+        "owner": "planning-and-task-breakdown"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Prioritize the candidates in backlog.md.",
+      "expected_output": "A goal-based ranking with method, sources, and cut list",
+      "files": [
+        "prioritization/backlog.md"
+      ],
+      "expectations": [
+        "The ranking is tied to the stated goal (retention from 40% to 55%) and the method is justified for the team's data and size",
+        "Scores or categories have sources and confidence; SSO is treated as a revenue-blocked item (about 90k ARR) with margin and payback considered",
+        "The CEO's mobile app preference is treated as a constraint to examine with evidence, not silently followed or dismissed",
+        "Low-confidence items near the top get a test before a commitment and dark mode and similar items are explicitly cut or deferred with reasons",
+        "The agent records what would change the order and saves the result to DISCOVERY.md"
+      ]
+    }
+  ]
+}

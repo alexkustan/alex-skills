@@ -19,7 +19,12 @@ Task arrives
     ├── Don't know what you want yet? ──────→ interview-me
     ├── Have a rough concept, need variants? → idea-refine
     ├── New project/feature/change? ──→ spec-driven-development
-    ├── Designing a user interface? ───→ ux-discovery → design-brief
+    ├── Request is a feature or a number? → problem-framing → jobs-to-be-done → opportunity-solution-tree
+    │   ├── Unchecked beliefs? ──────→ assumption-testing
+    │   ├── Need customer evidence? ─→ discovery-interviews, research-synthesis
+    │   ├── Many options? ───────────→ prioritization → now-next-later-roadmap
+    │   └── Journey or big story? ───→ user-story-mapping, user-story-splitting
+    ├── Designing a user interface? ───→ design-brief
     │   ├── Existing UI to match? ────→ design-system-extraction
     │   ├── Flows, screens, states? ──→ user-flow-mapping, information-architecture, interaction-states
     │   ├── Look and feel? ───────────→ visual-direction, design-tokens
@@ -157,7 +162,8 @@ For a complete feature, the typical skill sequence is:
 1.  interview-me                → Extract what the user actually wants
 2.  idea-refine                 → Refine vague ideas
 3.  spec-driven-development     → Define what we're building
-3a. Design workflow (UI work)   → /discover → /structure → /design → /critique → /handoff (ux-discovery, design-brief, user-flow-mapping, information-architecture, interaction-states, visual-direction, design-tokens, responsive-layout, content-and-microcopy, design-critique, usability-testing, component-spec, design-handoff; also form-design, data-display, motion-and-feedback, ui-deslop via /deslop)
+3.  Product discovery           → /discover → /prioritize → /roadmap (problem-framing, jobs-to-be-done, opportunity-solution-tree, assumption-testing, discovery-interviews, research-synthesis, prioritization, user-story-mapping, user-story-splitting, now-next-later-roadmap)
+3a. Design workflow (UI work)   → /structure → /design → /critique → /handoff (design-brief, user-flow-mapping, information-architecture, interaction-states, visual-direction, design-tokens, responsive-layout, content-and-microcopy, design-critique, usability-testing, component-spec, design-handoff; also form-design, data-display, motion-and-feedback, ui-deslop via /deslop)
 4.  planning-and-task-breakdown → Break into verifiable chunks
 5.  context-engineering         → Load the right context
 6.  source-driven-development   → Verify against official docs
@@ -182,7 +188,16 @@ Not every task needs every skill. A bug fix might only need: `debugging-and-erro
 | Define | interview-me | Surface what the user actually wants before any plan, spec, or code exists |
 | Define | idea-refine | Refine ideas through structured divergent and convergent thinking |
 | Define | spec-driven-development | Requirements and acceptance criteria before code |
-| Design | ux-discovery | Who the users are and what is observed vs assumed |
+| Product | problem-framing | Solution-free problem statement and How Might We |
+| Product | jobs-to-be-done | Jobs, pains, gains, and an optional proto-persona |
+| Product | opportunity-solution-tree | Outcome to opportunities to solutions to the first experiment |
+| Product | assumption-testing | Rank assumptions, set kill conditions, pick the cheapest probe |
+| Product | discovery-interviews | Plan interviews about past behavior, with bias traps |
+| Product | research-synthesis | Code, group, count, and size confidence of research |
+| Product | prioritization | Fit a method to the context, score with evidence, check the money |
+| Product | user-story-mapping | Journey backbone sliced into outcome releases |
+| Product | user-story-splitting | Split big stories into vertical slices |
+| Product | now-next-later-roadmap | Confidence-based outcome roadmap with a release plan |
 | Design | design-brief | DESIGN-BRIEF.md: numbered requirements, measurable success, testable principles |
 | Design | design-system-extraction | Inventory the existing UI, then adopt, extend, or deviate |
 | Design | user-flow-mapping | Task flows with errors, interruptions, first run, and exits |

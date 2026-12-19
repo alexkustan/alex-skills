@@ -30,7 +30,8 @@ The agent should automatically map user intent to skills:
 - Refactoring / simplification → `code-simplification`
 - API or interface design → `api-and-interface-design`
 - UI work → `frontend-ui-engineering`
-- Designing a user interface (users, flows, screens, states, look and feel, copy) → the design lane: `ux-discovery` and `design-brief` (/discover), `user-flow-mapping`, `information-architecture`, `interaction-states` (/structure), `visual-direction`, `design-tokens`, `responsive-layout`, `content-and-microcopy` (/design), `design-critique`, `usability-testing` (/critique), `component-spec`, `design-handoff` (/handoff), `form-design`, `data-display`, `motion-and-feedback` (/design when the design has them), `ui-deslop` (/deslop)
+- Deciding what to build or whether a problem is worth solving (a request that is a feature or a number, competing options, unchecked assumptions, research to make sense of, a roadmap) → the product lane: `problem-framing`, `jobs-to-be-done`, `opportunity-solution-tree`, `assumption-testing`, `discovery-interviews`, `research-synthesis` (/discover), `prioritization` (/prioritize), `now-next-later-roadmap`, `user-story-mapping`, `user-story-splitting` (/roadmap)
+- Designing a user interface (users, flows, screens, states, look and feel, copy) → the design lane: `design-brief` (end of /discover), `user-flow-mapping`, `information-architecture`, `interaction-states` (/structure), `visual-direction`, `design-tokens`, `responsive-layout`, `content-and-microcopy` (/design), `design-critique`, `usability-testing` (/critique), `component-spec`, `design-handoff` (/handoff), `form-design`, `data-display`, `motion-and-feedback` (/design when the design has them), `ui-deslop` (/deslop)
 - Existing UI to match → `design-system-extraction`
 - Accessibility audit / a11y review → `accessibility-engineering`
 

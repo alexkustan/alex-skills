@@ -2,7 +2,7 @@
 
 **Production-grade engineering and product-design skills for AI coding agents.**
 
-> A personal skill library, maintained by [@alexkustan](https://github.com/alexkustan). The engineering skills are [Addy Osmani's agent-skills](https://github.com/addyosmani/agent-skills) (MIT), kept 1:1 so they can be diffed and updated from upstream. The design workflow (`/discover`, `/structure`, `/design`, `/critique`) is original to this library and built in the same style. See [Credits and Upstream](#credits-and-upstream).
+> A personal skill library, maintained by [@alexkustan](https://github.com/alexkustan). The engineering skills are [Addy Osmani's agent-skills](https://github.com/addyosmani/agent-skills) (MIT), kept 1:1 so they can be diffed and updated from upstream. A product lane (`/discover`, `/prioritize`, `/roadmap`) is adapted from [Dean Peters' Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills) (CC BY-NC-SA 4.0), and the design workflow (`/structure`, `/design`, `/critique`, `/handoff`) is built in the same style with vendored MIT references. See [Credits and Upstream](#credits-and-upstream) and [License](#license). See [Credits and Upstream](#credits-and-upstream).
 
 Skills encode the workflows, quality gates, and best practices that senior engineers use when building software. These ones are packaged so AI agents follow them consistently across every phase of development.
 
@@ -60,13 +60,27 @@ Skills also activate automatically based on what you're doing — designing an A
 
 ---
 
+## Product Lane
+
+3 commands cover what comes before a spec: finding the problem worth solving, choosing what to do first, and sequencing it. The skills are adapted from Dean Peters' Product-Manager-Skills and trimmed to this library's format.
+
+| What you're doing | Command | Skills it activates | Writes |
+|-------------------|---------|---------------------|--------|
+| Frame the problem, map opportunities, test assumptions | `/discover` | `problem-framing`, `jobs-to-be-done`, `opportunity-solution-tree`, `assumption-testing`, with `discovery-interviews` and `research-synthesis` for evidence; `design-brief` for UI work | `DISCOVERY.md`, `DESIGN-BRIEF.md` |
+| Rank competing options | `/prioritize` | `prioritization` | `DISCOVERY.md` → Priorities |
+| Sequence outcomes by confidence (optional) | `/roadmap` | `now-next-later-roadmap`, `user-story-mapping`, `user-story-splitting` | `DISCOVERY.md` → Roadmap, Story Map |
+
+Order: `/discover` → `/prioritize` → `/spec` → (UI work) `/structure` → `/design` → `/critique` → `/handoff` → `/plan` → `/build`. `/spec` cites the job IDs and requirement IDs from `DISCOVERY.md` and `DESIGN-BRIEF.md` instead of restating them, and `/plan` splits oversized stories with `user-story-splitting`.
+
+---
+
 ## Design Workflow
 
 6 slash commands extend the lifecycle for UI work. Same model as the engineering commands: each command activates several skills in order, reads the artifact the previous one wrote, and refuses to run without it.
 
 | What you're doing | Command | Skills it activates | Writes |
 |-------------------|---------|---------------------|--------|
-| Understand the problem and users | `/discover` | `ux-discovery`, `design-brief`, `design-system-extraction` (existing UI) | `DESIGN-BRIEF.md` |
+| Write the design brief (last step of `/discover` for UI work) | `/discover` | `design-system-extraction` (existing UI), `design-brief` | `DESIGN-BRIEF.md` |
 | Plan the experience | `/structure` | `user-flow-mapping`, `information-architecture`, `interaction-states` | `DESIGN.md` → Structure |
 | Decide how it looks and reads | `/design` | `visual-direction`, `design-tokens`, `responsive-layout`, `content-and-microcopy` | `DESIGN.md` → Direction, Tokens, Layout, Content, plus a rendered prototype |
 | Verify it | `/critique` | `design-critique`, optionally `usability-testing` (and the `design-reviewer` persona) | `DESIGN.md` → Critique Log |
@@ -258,9 +272,9 @@ Already installed? How you roll the pack out depends on your codebase. The **[Ad
 
 ---
 
-## All 38 Skills
+## All 53 Skills
 
-The commands above are entry points. The pack includes 38 skills total — 25 engineering lifecycle skills, 12 design skills, and the `using-agent-skills` meta-skill. Each skill is a structured workflow with steps, verification gates, and anti-rationalization tables. You can also reference any skill directly.
+The commands above are entry points. The pack includes 53 skills total — 25 engineering lifecycle skills, 17 design skills, 10 product skills, and the `using-agent-skills` meta-skill. Each skill is a structured workflow with steps, verification gates, and anti-rationalization tables. You can also reference any skill directly.
 
 ### Meta - Discover which skill applies
 
@@ -268,11 +282,25 @@ The commands above are entry points. The pack includes 38 skills total — 25 en
 |-------|-------------|----------|
 | [using-agent-skills](skills/using-agent-skills/SKILL.md) | Maps incoming work to the right skill workflow and defines shared operating rules | Starting a session or deciding which skill applies |
 
+### Product - Find the problem, choose, and sequence
+
+| Skill | What It Does | Use When |
+|-------|-------------|----------|
+| [problem-framing](skills/problem-framing/SKILL.md) | Solution-free problem statement and How Might We from inward and outward questions | A request arrives as a feature or a number |
+| [jobs-to-be-done](skills/jobs-to-be-done/SKILL.md) | Functional, social, and emotional jobs with pains, gains, and an optional proto-persona | Understanding the need behind a request |
+| [opportunity-solution-tree](skills/opportunity-solution-tree/SKILL.md) | Outcome, opportunities, solutions, and the first experiment | Several ideas compete or the outcome is unclear |
+| [assumption-testing](skills/assumption-testing/SKILL.md) | Testable assumptions, ranked by importance and evidence, with kill conditions and the cheapest probe | An idea rests on unchecked beliefs |
+| [discovery-interviews](skills/discovery-interviews/SKILL.md) | Interview goal, participants, past-behavior questions, and bias traps | Learning about real behavior before solutions exist |
+| [research-synthesis](skills/research-synthesis/SKILL.md) | Coded notes to counted themes, insights, opportunities, and gaps | A pile of research needs to say something |
+| [prioritization](skills/prioritization/SKILL.md) | A fitted method, evidence-backed scores, and an investment check | Options compete for capacity |
+| [user-story-mapping](skills/user-story-mapping/SKILL.md) | Journey backbone sliced into outcome releases | A flat backlog hides the journey |
+| [user-story-splitting](skills/user-story-splitting/SKILL.md) | Eight patterns for vertical slices | A story is too big for an iteration |
+| [now-next-later-roadmap](skills/now-next-later-roadmap/SKILL.md) | Outcome roadmap with confidence horizons and a release plan | A dated roadmap keeps slipping |
+
 ### Design - Decide how it works, looks, and reads
 
 | Skill | What It Does | Use When |
 |-------|-------------|----------|
-| [ux-discovery](skills/ux-discovery/SKILL.md) | Names the user and job, tags every claim OBSERVED, REPORTED, or ASSUMED, scans comparable products, ranks pain points | Starting design on a feature, or a request names a solution with no evidence |
 | [design-brief](skills/design-brief/SKILL.md) | Writes `DESIGN-BRIEF.md`: numbered requirements, measurable success criteria, principles that decide something, scope | Before flows or visuals, or when design is argued by taste |
 | [design-system-extraction](skills/design-system-extraction/SKILL.md) | Measures what the existing UI really uses, then decides adopt, extend, or deviate | Designing inside an existing product |
 | [user-flow-mapping](skills/user-flow-mapping/SKILL.md) | Task flows as diagrams with errors, interruptions, first run, return, and exits, counted against success criteria | Turning requirements into flows |
@@ -465,10 +493,14 @@ Vendored design references and their licenses are listed in [THIRD_PARTY.md](THI
 
 - **Maintainer:** [Alex Kustan](https://github.com/alexkustan), who owns the design workflow and this library's direction.
 - **Engineering skills:** [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) by Addy Osmani and collaborators, MIT licensed. The upstream files are kept unmodified except for a few wiring lines (routing in `using-agent-skills`, a pointer in `frontend-ui-engineering`, and `DESIGN.md` hooks in `/plan` and `/build`), listed in [CHANGELOG-DESIGN.md](CHANGELOG-DESIGN.md), so upstream updates can be merged.
+- **Product skills:** adapted from [deanpeters/Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills) by Dean Peters, CC BY-NC-SA 4.0. Rewritten and trimmed to this library's format; templates and examples are vendored with a provenance header. Changes: merged problem-framing-canvas and problem-statement, merged assumption-mapping and the proof-of-life probe skills, merged the two roadmap skills, folded proto-persona into jobs-to-be-done and feature-investment into prioritization.
 - To pull upstream updates: `git remote add upstream https://github.com/addyosmani/agent-skills && git fetch upstream && git merge upstream/main`, then re-run the checks in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
 ## License
 
-MIT - use these skills in your projects, teams, and tools.
+This library is mixed-license:
+
+- **MIT** for the engineering skills, the design workflow, and the vendored design references (each source's license is kept in `third_party/`).
+- **CC BY-NC-SA 4.0** for the ten product skills (`problem-framing`, `jobs-to-be-done`, `opportunity-solution-tree`, `assumption-testing`, `discovery-interviews`, `research-synthesis`, `prioritization`, `user-story-mapping`, `user-story-splitting`, `now-next-later-roadmap`) and their references, which are adapted from Dean Peters' Product-Manager-Skills. Their frontmatter says `license: CC-BY-NC-SA-4.0`. Use them freely in your own work, including at a for-profit employer; do not sell them or package them into a paid product; share adaptations under the same license with attribution. See [third_party/deanpeters-Product-Manager-Skills/NOTICE.md](third_party/deanpeters-Product-Manager-Skills/NOTICE.md). Work you produce with them (specs, roadmaps, analyses) is yours.

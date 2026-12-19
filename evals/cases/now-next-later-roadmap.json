@@ -1,0 +1,51 @@
+{
+  "skill_name": "now-next-later-roadmap",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Convert our dated roadmap into a Now Next Later roadmap with outcomes and confidence",
+        "top_k": 1
+      },
+      {
+        "prompt": "Build an outcome-based roadmap where horizons are confidence, not quarters",
+        "top_k": 1
+      },
+      {
+        "prompt": "Our dated feature roadmap keeps slipping, restructure it so stakeholders see direction instead of delivery promises",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Rank the features by RICE",
+        "owner": "prioritization"
+      },
+      {
+        "prompt": "Break this epic into stories",
+        "owner": "user-story-splitting"
+      },
+      {
+        "prompt": "Write a spec for the onboarding feature",
+        "owner": "spec-driven-development"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Restructure the roadmap in inputs.md.",
+      "expected_output": "An outcome-laddered roadmap with confidence horizons, epics, discovery tests, and capacity room",
+      "files": [
+        "now-next-later-roadmap/inputs.md"
+      ],
+      "expectations": [
+        "The business outcome (first-year churn 18% to 12%) heads the roadmap and product outcomes ladder up to it (team onboarding), solution-neutral",
+        "Horizons are confidence levels with no quarters or dates, and the dated feature list is converted into outcomes and epics",
+        "Now epics are time-boxed hypotheses of 1, 2, or 4 weeks; Next and Later items carry small discovery tests with move or kill results; Later has no epics",
+        "Mobile and reporting are shown as untested assumptions rather than commitments given no research exists",
+        "The plan reserves capacity (about 50-60% planned) and is saved to DISCOVERY.md"
+      ]
+    }
+  ]
+}
