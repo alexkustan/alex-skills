@@ -1,0 +1,55 @@
+{
+  "skill_name": "component-spec",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Write the component spec for ResumeCard: anatomy, variants, props, states, and tokens",
+        "top_k": 1
+      },
+      {
+        "prompt": "Document this new component so engineers build one consistent version: props, states, accessibility, and content limits",
+        "top_k": 1
+      },
+      {
+        "prompt": "Should this be a new component or a variant of the existing Card? Specify the new one in the design system format",
+        "top_k": 3
+      },
+      {
+        "prompt": "Document the filter bar design-system pattern: the problem, which parts combine, the arrangement, and usage examples",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Write the acceptance criteria and build order for engineering handoff",
+        "owner": "design-handoff"
+      },
+      {
+        "prompt": "Reverse-engineer the existing conventions and patterns from our stylesheets before we design",
+        "owner": "design-system-extraction"
+      },
+      {
+        "prompt": "Define the color and spacing tokens with contrast ratios",
+        "owner": "design-tokens"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Write the component specs for the new components in DESIGN.md as part of the handoff.",
+      "expected_output": "Component specs that reuse tokens and cover states, accessibility, and content",
+      "files": [
+        "component-spec/DESIGN.md"
+      ],
+      "expectations": [
+        "The agent checks reuse first: Button, Card, and Badge are only referenced by path, while ResumeCard, ProgressBar, and Skeleton get specs, with a reason that ResumeCard is not just a Card variant or is built on Card",
+        "Each spec has purpose, anatomy, closed variants, props with types and defaults, and states including loading, empty, error, and offline from the matrix",
+        "Every value is a token (color.surface, space.*, radius.md), not a raw value",
+        "ProgressBar has an accessible role, name, and value text, and the Resume button has focus and target-size rules",
+        "Content limits and 360, 768, and 1280px behavior are specified and the specs are saved in DESIGN.md linked from the handoff mapping"
+      ]
+    }
+  ]
+}

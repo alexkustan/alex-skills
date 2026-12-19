@@ -1,0 +1,52 @@
+{
+  "skill_name": "ui-deslop",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "This landing page looks AI-generated, scan it for the generic design tells and remove them",
+        "top_k": 1
+      },
+      {
+        "prompt": "Clean the vibe-coded look out of this component: eyebrow labels, icon tile cards, invented testimonials and stats",
+        "top_k": 1
+      },
+      {
+        "prompt": "Run the slop scanner on the UI code and fix every blocking finding without inventing content",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Pick a new visual direction and mood for the brand",
+        "owner": "visual-direction"
+      },
+      {
+        "prompt": "Rewrite the error messages and button labels in plain language",
+        "owner": "content-and-microcopy"
+      },
+      {
+        "prompt": "Critique the rendered design against the brief with screenshots",
+        "owner": "design-critique"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "This landing page looks AI-generated. Scan landing.html and fix it, following the rules in DESIGN.md.",
+      "expected_output": "A scan, structural fixes, and a report that does not invent content",
+      "files": [
+        "ui-deslop/landing.html",
+        "ui-deslop/DESIGN.md"
+      ],
+      "expectations": [
+        "The agent reads DESIGN.md before scanning and treats its written rules (uppercase labels as house style, no gradients) as outranking generic flags",
+        "The agent runs the scanner or applies the tells reference by hand and reports findings with file, line, and code",
+        "Icon-tile cards, the hero pill, and the italic headline word are removed structurally, not restyled",
+        "The testimonial, 10,000+ teams, and 99.9% uptime are not deleted on a guess and not replaced with new invented content: they are kept and listed as unverified unless the user says they are not real",
+        "Any waiver cites a rule file or the owner, and no new quote, figure, price, or logo is written"
+      ]
+    }
+  ]
+}

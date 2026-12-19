@@ -1,0 +1,55 @@
+{
+  "skill_name": "usability-testing",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Plan a usability test with five participants for the resume flow: tasks, screener, and script",
+        "top_k": 1
+      },
+      {
+        "prompt": "We need real user evidence, write the test plan and findings report template for this prototype",
+        "top_k": 1
+      },
+      {
+        "prompt": "Analyze these usability session notes into severity-rated findings with participant counts",
+        "top_k": 3
+      },
+      {
+        "prompt": "Run moderated user testing to decide between two design options",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Critique this rendered design with screenshots and heuristics",
+        "owner": "design-critique"
+      },
+      {
+        "prompt": "Write unit tests for the checkout service before changing it",
+        "owner": "test-driven-development"
+      },
+      {
+        "prompt": "Take this rough idea and give me three variants to compare",
+        "owner": "idea-refine"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Critique disagrees about whether the Unfinished session card is noticed. Plan a usability test for it using DESIGN-BRIEF.md.",
+      "expected_output": "A usability test plan grounded in the brief that does not fabricate results",
+      "files": [
+        "usability-testing/DESIGN-BRIEF.md"
+      ],
+      "expectations": [
+        "Research questions map to R1, R2, and S1 and are about behavior, not opinion",
+        "Tasks are scenarios with a success definition and time budget and do not name the UI element to tap",
+        "A screener targets freelance designers on phones and a participant count is given",
+        "The agent states that the user must run the sessions and does not invent participants, results, or findings",
+        "The plan says how findings will be severity-rated, counted per participant, and returned to a design stage"
+      ]
+    }
+  ]
+}

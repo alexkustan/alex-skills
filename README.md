@@ -22,13 +22,15 @@ Skills encode the workflows, quality gates, and best practices that senior engin
 For anything with a user interface, a design lane runs between `/spec` and `/plan`:
 
 ```
-  DISCOVER        STRUCTURE        DESIGN          CRITIQUE
- ┌────────┐      ┌─────────┐     ┌────────┐      ┌────────┐
- │ Users  │ ───▶ │ Flows   │ ──▶ │ Look & │ ───▶ │ Verify │ ──▶ /plan
- │ Brief  │      │ IA      │     │ feel   │      │ Handoff│
- │        │      │ States  │     │ Tokens │      │        │
- └────────┘      └─────────┘     └────────┘      └────────┘
-  /discover      /structure       /design         /critique
+  DISCOVER        STRUCTURE        DESIGN          CRITIQUE         HANDOFF
+ ┌────────┐      ┌─────────┐     ┌────────┐      ┌────────┐      ┌─────────┐
+ │ Users  │ ───▶ │ Flows   │ ──▶ │ Look & │ ───▶ │ Verify │ ───▶ │ Criteria│ ──▶ /plan
+ │ Brief  │      │ IA      │     │ feel   │      │ Render │      │ Specs   │
+ │        │      │ States  │     │ Tokens │      │        │      │         │
+ └────────┘      └─────────┘     └────────┘      └────────┘      └─────────┘
+  /discover      /structure       /design         /critique        /handoff
+
+  /deslop: scan UI code for generic AI-design tells, any time
 ```
 
 ---
@@ -60,14 +62,16 @@ Skills also activate automatically based on what you're doing — designing an A
 
 ## Design Workflow
 
-4 slash commands extend the lifecycle for UI work. Same model as the engineering commands: each command activates several skills in order, reads the artifact the previous one wrote, and refuses to run without it.
+6 slash commands extend the lifecycle for UI work. Same model as the engineering commands: each command activates several skills in order, reads the artifact the previous one wrote, and refuses to run without it.
 
 | What you're doing | Command | Skills it activates | Writes |
 |-------------------|---------|---------------------|--------|
 | Understand the problem and users | `/discover` | `ux-discovery`, `design-brief`, `design-system-extraction` (existing UI) | `DESIGN-BRIEF.md` |
 | Plan the experience | `/structure` | `user-flow-mapping`, `information-architecture`, `interaction-states` | `DESIGN.md` → Structure |
 | Decide how it looks and reads | `/design` | `visual-direction`, `design-tokens`, `responsive-layout`, `content-and-microcopy` | `DESIGN.md` → Direction, Tokens, Layout, Content, plus a rendered prototype |
-| Verify it, then hand it over | `/critique` | `design-critique`, `design-handoff` (and the `design-reviewer` persona) | `DESIGN.md` → Critique Log, Acceptance Criteria, Handoff |
+| Verify it | `/critique` | `design-critique`, optionally `usability-testing` (and the `design-reviewer` persona) | `DESIGN.md` → Critique Log |
+| Hand it to engineering (only after PASS) | `/handoff` | `component-spec`, `design-handoff` | `DESIGN.md` → Acceptance Criteria, Handoff |
+| Remove generic AI-design tells | `/deslop` | `ui-deslop` | Cleaned UI code and a scan report |
 
 How it fits with the engineering lane:
 
@@ -77,7 +81,9 @@ How it fits with the engineering lane:
 - A failed critique names the stage to return to (`/discover`, `/structure`, or `/design`), so problems are fixed where they started.
 - Skip the lane for backend-only work.
 
-Three rules hold across all four commands: every design decision traces to a numbered requirement, every screen accounts for its states and not just the happy path, and nothing is "verified" until the rendered result has been inspected.
+`/design` also pulls in `form-design`, `data-display`, and `motion-and-feedback` when the design has forms, data views, or motion. `/structure`, `/design`, and `/critique` have a light mode for small changes: only the affected parts are redone.
+
+Three rules hold across all the commands: every design decision traces to a numbered requirement, every screen accounts for its states and not just the happy path, and nothing is "verified" until the rendered result has been inspected.
 
 ---
 
@@ -277,6 +283,12 @@ The commands above are entry points. The pack includes 38 skills total — 25 en
 | [responsive-layout](skills/responsive-layout/SKILL.md) | Content-driven breakpoints, wireframes per width, reflow rules, touch and zoom rules | A design exists at one width only |
 | [content-and-microcopy](skills/content-and-microcopy/SKILL.md) | Real interface copy in a defined voice, tested against long and translated strings | Placeholder text or vague labels and errors |
 | [design-critique](skills/design-critique/SKILL.md) | Renders the design, walks the tasks, checks heuristics, visuals, and accessibility, triages with evidence and a stage to return to | Reviewing a design before handoff |
+| [form-design](skills/form-design/SKILL.md) | Field justification, controls, validation timing, error and recovery behavior | Designing or reviewing any form |
+| [data-display](skills/data-display/SKILL.md) | Tables, charts, and dashboards from the questions they answer, with the extreme cases | Designing a data-heavy view |
+| [motion-and-feedback](skills/motion-and-feedback/SKILL.md) | Purposeful motion, tokens, feedback for every action, reduced motion | Specifying animation or feedback |
+| [ui-deslop](skills/ui-deslop/SKILL.md) | Scanner-driven removal of generic AI-design tells without inventing content | UI looks templated or AI-made |
+| [usability-testing](skills/usability-testing/SKILL.md) | Test plan, screener, script, and findings report for real participants | A design needs evidence from real users |
+| [component-spec](skills/component-spec/SKILL.md) | One-page spec per new component: anatomy, variants, props, states, tokens, a11y | A design introduces a component |
 | [design-handoff](skills/design-handoff/SKILL.md) | Testable acceptance criteria, design-to-code mapping, assets, and a build order for planning | A design passed critique and goes to engineering |
 
 ### Define - Clarify what to build

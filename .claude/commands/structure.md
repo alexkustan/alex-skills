@@ -11,6 +11,10 @@ Invoke the agent-skills:user-flow-mapping skill, then the agent-skills:informati
 
 Require an approved DESIGN-BRIEF.md (`Status: approved`). If it is missing or still a draft, stop and tell the user to run /discover first. Do not invent requirements.
 
+## Light mode
+
+For a small change (one component, one screen, a copy or spacing fix) in a product that already has DESIGN.md, do not rebuild the artifacts. Read the existing `## Structure`, update only the affected flow, screen, and state rows, and skip the full information-architecture pass unless navigation or naming changes. Say at the start that you are in light mode and what you are skipping. If the change adds a flow, a screen, or a new component family, switch to the full process.
+
 ## Steps
 
 1. Run user-flow-mapping: one flow per Must requirement, with entry points, happy path, errors, interruptions, returns, first run, and exits, as Mermaid diagrams with step counts compared to the success criteria.

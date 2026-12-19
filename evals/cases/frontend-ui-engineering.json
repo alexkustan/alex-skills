@@ -15,7 +15,7 @@
         "top_k": 1
       },
       {
-        "prompt": "Refactor the dashboard into reusable components with sane state management",
+        "prompt": "Refactor the dashboard into reusable React components with sane state management",
         "top_k": 3
       },
       {

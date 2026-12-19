@@ -1,0 +1,55 @@
+{
+  "skill_name": "motion-and-feedback",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Specify the motion for this modal and toast: durations, easing, purpose, and reduced-motion behavior",
+        "top_k": 1
+      },
+      {
+        "prompt": "The animations feel slow and arbitrary, define motion tokens and what each animation is for",
+        "top_k": 1
+      },
+      {
+        "prompt": "Design the loading, success, and error feedback for the save action and a microinteraction for the like button",
+        "top_k": 3
+      },
+      {
+        "prompt": "Choreograph the page transition and list stagger so it leads the eye",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "List every state for the checkout screen including empty loading and error",
+        "owner": "interaction-states"
+      },
+      {
+        "prompt": "The page drops frames while scrolling, profile and fix the jank",
+        "owner": "performance-optimization"
+      },
+      {
+        "prompt": "Choose the color palette and typography for the product",
+        "owner": "visual-direction"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Review styles.css and write the motion and feedback spec for these animations.",
+      "expected_output": "A purposeful motion spec with tokens and a reduced-motion version",
+      "files": [
+        "motion-and-feedback/styles.css"
+      ],
+      "expectations": [
+        "Each animation is given a one-sentence job or marked for removal (the infinite bounce toast and the parallax background have none)",
+        "Durations and easing are replaced with a small scale from tokens, and about 900ms to 2s transitions are shortened to the 100-500ms range",
+        "transition: all and animating width are flagged, and cheaper properties such as transform and opacity are proposed",
+        "A prefers-reduced-motion alternative preserves meaning and removes infinite and parallax motion",
+        "Feedback is specified for action, progress, and result, not only loading, and the spec is written to DESIGN.md"
+      ]
+    }
+  ]
+}

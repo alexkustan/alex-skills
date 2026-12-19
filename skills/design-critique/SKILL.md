@@ -9,7 +9,7 @@ description: Evaluates a rendered design against its brief, flows, and state mat
 
 A design that was only read is a design that was not verified. Critique renders the interface, walks real tasks through it, and inspects what is actually on screen: the spacing that is off by 3px, the empty state that was never drawn, the primary action that disappeared at 360px. Every issue is tied to evidence and to the earlier stage that caused it, so fixes go to the right place.
 
-This skill is the core of `/critique`. It takes a design from "drawn" to "verified", and it is honest about what a simulated review cannot establish.
+This skill is the core of `/critique`. For cheap, obvious generic-look problems in code, run `ui-deslop` first. When real users are available and the decision matters, `usability-testing` replaces the simulation with evidence. It takes a design from "drawn" to "verified", and it is honest about what a simulated review cannot establish.
 
 ## When to Use
 

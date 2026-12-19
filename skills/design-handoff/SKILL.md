@@ -9,7 +9,7 @@ description: Converts a verified design into an implementation contract with tes
 
 A design that cannot be built or checked is a picture. Handoff turns the verified design into a contract that engineering can implement and review against: acceptance criteria written as testable statements, a mapping from design elements to code, and an ordered build plan. Done well, "does it match the design?" becomes a check with an answer, not an argument.
 
-This is the last step of `/critique`, and it is what `/plan` and `/build` read when work touches the interface.
+This is the core of `/handoff`, run after `/critique` returns PASS. New or changed components get their own page from `component-spec`, linked from the mapping table. It is what `/plan` and `/build` read when work touches the interface.
 
 ## When to Use
 

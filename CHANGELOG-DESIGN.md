@@ -27,3 +27,13 @@ What this library adds to, and changes in, the upstream [addyosmani/agent-skills
 ## Phase 1: vendored design references
 
 53 reference and template files from MIT-licensed design skill packs now sit under the design skills' `references/` and `templates/` folders, each with a provenance header. Three shared catalogs (`references/anti-defaults.md`, `references/ai-design-tells.md`, `references/design-accessibility-floors.md`) are synced into the skills that link them. Each design SKILL.md has a "Supporting References" table saying when to read each file. Sources, commits, and licenses: [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## Phase 2: design additions
+
+- **6 new skills**, each with vendored references and templates: `ui-deslop` (scanner and measured tells), `form-design`, `usability-testing`, `motion-and-feedback`, `data-display`, `component-spec`.
+- **/critique split:** `/critique` now only verifies and ends in PASS or RETURN. New `/handoff` (component-spec, then design-handoff) runs only after PASS.
+- **New command:** `/deslop` runs `ui-deslop` on UI code at any time.
+- **Light mode** added to `/structure`, `/design`, and `/critique` for small changes.
+- `/design` also invokes `form-design`, `data-display`, and `motion-and-feedback` when the design has forms, data views, or motion; `/critique` offers `usability-testing` when real users are available.
+- Evals for all six skills with fixtures. The old design `/discover` and `ux-discovery` remain until the product discovery lane replaces them in Phase 3.
+- `evals/cases/frontend-ui-engineering.json`: one positive prompt reworded ("reusable React components") so routing stays top 3 with the new skills in the catalog.

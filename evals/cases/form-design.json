@@ -1,0 +1,56 @@
+{
+  "skill_name": "form-design",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Design the signup form: which fields to keep, labels, validation timing, and error messages",
+        "top_k": 1
+      },
+      {
+        "prompt": "Our checkout form has low completion, review the fields, validation, and submit behavior",
+        "top_k": 1
+      },
+      {
+        "prompt": "How should inline validation and error recovery work for this multi-step form?",
+        "top_k": 3
+      },
+      {
+        "prompt": "Specify the input types, autocomplete, and mobile keyboards for the account form fields",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Rewrite the button labels and error copy for clarity",
+        "owner": "content-and-microcopy"
+      },
+      {
+        "prompt": "Implement the settings page in React with hooks, state management, and API calls",
+        "owner": "frontend-ui-engineering"
+      },
+      {
+        "prompt": "Run axe and fix the missing label violations on this page",
+        "owner": "accessibility-engineering"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Review signup.html against the brief and produce the form design: fields, controls, validation, and error behavior.",
+      "expected_output": "A justified field list and a validation and error spec",
+      "files": [
+        "form-design/signup.html",
+        "form-design/DESIGN-BRIEF.md"
+      ],
+      "expectations": [
+        "Fields are cut to what the brief needs (email and password), with company and other fields deferred or removed and the reason stated",
+        "Placeholder-as-label is replaced by visible labels, and optional fields are marked as optional instead of asterisking",
+        "Controls and input types are specified (email, tel, password with a show toggle, autocomplete tokens), not left as text inputs",
+        "Validation runs on blur or submit with messages that say what to do, not Invalid input, and errors are not color alone and are announced",
+        "Submit does not reset the form on failure; focus moves to the first error; double submit, timeout, and server errors are specified"
+      ]
+    }
+  ]
+}

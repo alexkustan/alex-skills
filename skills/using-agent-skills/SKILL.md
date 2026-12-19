@@ -25,7 +25,10 @@ Task arrives
     │   ├── Look and feel? ───────────→ visual-direction, design-tokens
     │   ├── Layouts and widths? ──────→ responsive-layout
     │   ├── Interface text? ──────────→ content-and-microcopy
-    │   └── Review a design / hand off? → design-critique → design-handoff
+    │   ├── Forms, data views, motion? → form-design, data-display, motion-and-feedback
+    │   ├── Looks generic or AI-made? → ui-deslop
+    │   ├── Review a design? ─────────→ design-critique (usability-testing with real users)
+    │   └── Hand off to engineering? ─→ component-spec → design-handoff
     ├── No quality bar written down? ──→ constraint-driven-development
     ├── Have a spec, need tasks? ──────→ planning-and-task-breakdown
     ├── Implementing code? ────────────→ incremental-implementation
@@ -154,7 +157,7 @@ For a complete feature, the typical skill sequence is:
 1.  interview-me                → Extract what the user actually wants
 2.  idea-refine                 → Refine vague ideas
 3.  spec-driven-development     → Define what we're building
-3a. Design workflow (UI work)   → /discover → /structure → /design → /critique (ux-discovery, design-brief, user-flow-mapping, information-architecture, interaction-states, visual-direction, design-tokens, responsive-layout, content-and-microcopy, design-critique, design-handoff)
+3a. Design workflow (UI work)   → /discover → /structure → /design → /critique → /handoff (ux-discovery, design-brief, user-flow-mapping, information-architecture, interaction-states, visual-direction, design-tokens, responsive-layout, content-and-microcopy, design-critique, usability-testing, component-spec, design-handoff; also form-design, data-display, motion-and-feedback, ui-deslop via /deslop)
 4.  planning-and-task-breakdown → Break into verifiable chunks
 5.  context-engineering         → Load the right context
 6.  source-driven-development   → Verify against official docs
@@ -191,6 +194,12 @@ Not every task needs every skill. A bug fix might only need: `debugging-and-erro
 | Design | content-and-microcopy | Real interface text in a defined voice, tested against length |
 | Design | design-critique | Render, walk the tasks, inspect, triage with evidence |
 | Design | design-handoff | Testable acceptance criteria and a code mapping for engineering |
+| Design | form-design | Fields, controls, validation timing, error and recovery behavior |
+| Design | data-display | Tables, charts, and dashboards driven by the question each answers |
+| Design | motion-and-feedback | Purposeful motion, tokens, feedback for every action, reduced motion |
+| Design | ui-deslop | Scan UI code for generic AI-design tells and remove them |
+| Design | usability-testing | Test plan, screener, script, and findings report for real users |
+| Design | component-spec | Per-component spec: anatomy, variants, props, states, tokens, a11y |
 | Plan | planning-and-task-breakdown | Decompose into small, verifiable tasks |
 | Build | incremental-implementation | Thin vertical slices, test each before expanding |
 | Build | source-driven-development | Verify against official docs before implementing |

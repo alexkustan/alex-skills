@@ -1,0 +1,7 @@
+.modal { transition: all 900ms linear; }
+.card:hover { transform: scale(1.1) rotate(2deg); transition: all 1.2s; }
+.toast { animation: bounce 2s infinite; }
+.hero-bg { animation: parallax 20s infinite; }
+.btn { transition: width 700ms ease; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-30px)} }
+@keyframes parallax { to { background-position: 0 -400px; } }
