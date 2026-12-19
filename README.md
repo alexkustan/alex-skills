@@ -29,7 +29,7 @@ The workflow is iterative, not a waterfall. Verification can send work back to a
 │   ├── design-structure/SKILL.md
 │   ├── design-design/SKILL.md
 │   └── design-verify/SKILL.md
-├── templates/
+├── agents/                 # Addy Osmani specialist agent definitions\n├── references/             # Shared upstream checklists and guidance\n├── third_party/addyosmani/ # Upstream license and provenance\n├── templates/
 │   ├── design-brief.md
 │   ├── ux-specification.md
 │   ├── ui-specification.md
@@ -39,6 +39,29 @@ The workflow is iterative, not a waterfall. Verification can send work back to a
 └── .github/workflows/
     └── validate.yml
 ```
+
+## Engineering skills by Addy Osmani
+
+This repository also vendors the complete 26-skill engineering pack from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills), including its supporting reference files, specialist agent definitions, scripts, and upstream MIT license.
+
+These are kept alongside the original design workflow rather than merged into it. Use the upstream skills for software-engineering work such as requirements, planning, implementation, testing, code review, security, performance, observability, and shipping.
+
+Start with [using-agent-skills](skills/using-agent-skills/SKILL.md) to route a task to the appropriate workflow.
+
+### Included skills
+
+| Area | Skill |
+|---|---|
+| Discovery | [interview-me](skills/interview-me/SKILL.md), [idea-refine](skills/idea-refine/SKILL.md) |
+| Specification | [spec-driven-development](skills/spec-driven-development/SKILL.md), [constraint-driven-development](skills/constraint-driven-development/SKILL.md), [source-driven-development](skills/source-driven-development/SKILL.md) |
+| Planning | [planning-and-task-breakdown](skills/planning-and-task-breakdown/SKILL.md) |
+| Implementation | [incremental-implementation](skills/incremental-implementation/SKILL.md), [test-driven-development](skills/test-driven-development/SKILL.md), [frontend-ui-engineering](skills/frontend-ui-engineering/SKILL.md), [api-and-interface-design](skills/api-and-interface-design/SKILL.md) |
+| Debugging and context | [debugging-and-error-recovery](skills/debugging-and-error-recovery/SKILL.md), [context-engineering](skills/context-engineering/SKILL.md), [doubt-driven-development](skills/doubt-driven-development/SKILL.md) |
+| Quality and review | [code-review-and-quality](skills/code-review-and-quality/SKILL.md), [code-simplification](skills/code-simplification/SKILL.md), [accessibility-engineering](skills/accessibility-engineering/SKILL.md), [security-and-hardening](skills/security-and-hardening/SKILL.md), [performance-optimization](skills/performance-optimization/SKILL.md), [browser-testing-with-devtools](skills/browser-testing-with-devtools/SKILL.md) |
+| Operations | [observability-and-instrumentation](skills/observability-and-instrumentation/SKILL.md), [ci-cd-and-automation](skills/ci-cd-and-automation/SKILL.md), [git-workflow-and-versioning](skills/git-workflow-and-versioning/SKILL.md), [deprecation-and-migration](skills/deprecation-and-migration/SKILL.md), [documentation-and-adrs](skills/documentation-and-adrs/SKILL.md), [shipping-and-launch](skills/shipping-and-launch/SKILL.md) |
+| Skill routing | [using-agent-skills](skills/using-agent-skills/SKILL.md) |
+
+See [THIRD_PARTY.md](THIRD_PARTY.md) for attribution, provenance, and license details.
 
 ## Using a skill
 
