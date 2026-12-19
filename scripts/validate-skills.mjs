@@ -29,16 +29,16 @@ if (skillFiles.length === 0) errors.push("No skills/*/SKILL.md files found.");
 const names = new Set();
 for (const file of skillFiles) {
   const content = await readFile(file, "utf8");
-  const pathFromRoot = relative(repoRoot, file).split("\\\\").join("/");
-  const match = content.match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---(?:\\r?\\n|$)/);
+  const pathFromRoot = relative(repoRoot, file).split("\\").join("/");
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
 
   if (!match) {
     fail(pathFromRoot, "missing YAML frontmatter delimiters");
     continue;
   }
 
-  const name = match[1].match(/^name:\\s*([a-z0-9-]+)\\s*$/m)?.[1];
-  const description = match[1].match(/^description:\\s*(.+)\\s*$/m)?.[1];
+  const name = match[1].match(/^name:\s*([a-z0-9-]+)\s*$/m)?.[1];
+  const description = match[1].match(/^description:\s*(.+)\s*$/m)?.[1];
 
   if (!name) fail(pathFromRoot, "frontmatter must contain a kebab-case name");
   if (!description) fail(pathFromRoot, "frontmatter must contain a one-line description");
