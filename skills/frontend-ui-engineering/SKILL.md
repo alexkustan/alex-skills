@@ -119,6 +119,8 @@ Global store (Zustand, Redux)    → Complex client state shared app-wide
 
 ## Design System Adherence
 
+If the project has a `DESIGN.md` from the design workflow (`/discover`, `/structure`, `/design`, `/critique`), it is the source of truth for tokens, components, layout, and copy: implement its Design Acceptance Criteria and do not invent values it does not define. Use the `visual-direction` skill only when no direction exists yet.
+
 ### Reference-led UI quality
 
 When the product needs a distinct visual direction, collect evidence before choosing a layout:

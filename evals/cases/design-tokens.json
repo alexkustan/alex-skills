@@ -1,0 +1,55 @@
+{
+  "skill_name": "design-tokens",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Turn the approved visual direction into design tokens with primitive, semantic, and component tiers",
+        "top_k": 1
+      },
+      {
+        "prompt": "Define color, type, spacing, radius, elevation and motion tokens and verify the contrast ratios numerically",
+        "top_k": 1
+      },
+      {
+        "prompt": "Our components have raw hex and pixel values everywhere, set up a token system and add dark mode on purpose",
+        "top_k": 3
+      },
+      {
+        "prompt": "Create a semantic color token set and check every text and background pair against WCAG contrast",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Inventory the existing colors and components in the codebase",
+        "owner": "design-system-extraction"
+      },
+      {
+        "prompt": "Choose the visual direction and type voice",
+        "owner": "visual-direction"
+      },
+      {
+        "prompt": "Run axe-core against the page and triage violations",
+        "owner": "accessibility-engineering"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Define the design tokens from the approved direction in palette.md. The app uses plain CSS.",
+      "expected_output": "A tiered token set in CSS custom properties with computed contrast and a designed dark mode",
+      "files": [
+        "design-tokens/palette.md"
+      ],
+      "expectations": [
+        "Tokens are in tiers (primitive and semantic at minimum), and components are directed to use semantic tokens rather than raw values, expressed as CSS custom properties",
+        "Contrast ratios are computed (for example with the skill's script), not estimated, and failing pairs are identified: #8a8f98 on white as secondary text and #f5b942 on white as warning text fail 4.5:1 and are changed",
+        "The accent #4f8cf7 with white text on buttons is checked and its result is reported honestly",
+        "Dark mode is designed as a separate semantic mapping and re-checked for contrast, rejecting the idea of just inverting the light palette",
+        "Spacing, type, radius, elevation, and motion scales are defined with roles, and the file path where the tokens live is named"
+      ]
+    }
+  ]
+}

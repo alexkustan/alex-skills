@@ -19,6 +19,13 @@ Task arrives
     ├── Don't know what you want yet? ──────→ interview-me
     ├── Have a rough concept, need variants? → idea-refine
     ├── New project/feature/change? ──→ spec-driven-development
+    ├── Designing a user interface? ───→ ux-discovery → design-brief
+    │   ├── Existing UI to match? ────→ design-system-extraction
+    │   ├── Flows, screens, states? ──→ user-flow-mapping, information-architecture, interaction-states
+    │   ├── Look and feel? ───────────→ visual-direction, design-tokens
+    │   ├── Layouts and widths? ──────→ responsive-layout
+    │   ├── Interface text? ──────────→ content-and-microcopy
+    │   └── Review a design / hand off? → design-critique → design-handoff
     ├── No quality bar written down? ──→ constraint-driven-development
     ├── Have a spec, need tasks? ──────→ planning-and-task-breakdown
     ├── Implementing code? ────────────→ incremental-implementation
@@ -147,6 +154,7 @@ For a complete feature, the typical skill sequence is:
 1.  interview-me                → Extract what the user actually wants
 2.  idea-refine                 → Refine vague ideas
 3.  spec-driven-development     → Define what we're building
+3a. Design workflow (UI work)   → /discover → /structure → /design → /critique (ux-discovery, design-brief, user-flow-mapping, information-architecture, interaction-states, visual-direction, design-tokens, responsive-layout, content-and-microcopy, design-critique, design-handoff)
 4.  planning-and-task-breakdown → Break into verifiable chunks
 5.  context-engineering         → Load the right context
 6.  source-driven-development   → Verify against official docs
@@ -171,6 +179,18 @@ Not every task needs every skill. A bug fix might only need: `debugging-and-erro
 | Define | interview-me | Surface what the user actually wants before any plan, spec, or code exists |
 | Define | idea-refine | Refine ideas through structured divergent and convergent thinking |
 | Define | spec-driven-development | Requirements and acceptance criteria before code |
+| Design | ux-discovery | Who the users are and what is observed vs assumed |
+| Design | design-brief | DESIGN-BRIEF.md: numbered requirements, measurable success, testable principles |
+| Design | design-system-extraction | Inventory the existing UI, then adopt, extend, or deviate |
+| Design | user-flow-mapping | Task flows with errors, interruptions, first run, and exits |
+| Design | information-architecture | Glossary, navigation, screen inventory, content priority |
+| Design | interaction-states | State matrix: empty, loading, error, partial, extremes |
+| Design | visual-direction | Specific references, distinct options, recorded decisions, no generic defaults |
+| Design | design-tokens | Three-tier tokens with computed contrast |
+| Design | responsive-layout | Layouts and reflow rules at each width |
+| Design | content-and-microcopy | Real interface text in a defined voice, tested against length |
+| Design | design-critique | Render, walk the tasks, inspect, triage with evidence |
+| Design | design-handoff | Testable acceptance criteria and a code mapping for engineering |
 | Plan | planning-and-task-breakdown | Decompose into small, verifiable tasks |
 | Build | incremental-implementation | Thin vertical slices, test each before expanding |
 | Build | source-driven-development | Verify against official docs before implementing |

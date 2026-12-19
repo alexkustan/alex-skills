@@ -1,0 +1,25 @@
+# Design extension changelog
+
+What this library adds to, and changes in, the upstream [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) base (synced at upstream 0.6.20). Keep this file current so upstream merges stay easy: anything listed under "Edited upstream files" is where a merge conflict can occur.
+
+## Added (no upstream equivalent)
+
+- **Skills (12):** `ux-discovery`, `design-brief`, `design-system-extraction`, `user-flow-mapping`, `information-architecture`, `interaction-states`, `visual-direction`, `design-tokens`, `responsive-layout`, `content-and-microcopy`, `design-critique`, `design-handoff`
+- **Commands (4, on all three surfaces):** `/discover`, `/structure`, `/design`, `/critique`
+- **Persona:** `agents/design-reviewer.md`
+- **References:** `references/ux-heuristics-checklist.md`, `references/state-coverage-checklist.md`, `references/visual-quality-checklist.md`
+- **Script:** `skills/design-tokens/scripts/contrast-check.sh`
+- **Evals:** 12 case files in `evals/cases/` and fixtures in `evals/fixtures/<skill>/`
+- **Artifacts:** `DESIGN-BRIEF.md` and `DESIGN.md` at the project root (design counterparts of `SPEC.md`)
+
+## Edited upstream files
+
+| File | Change |
+|---|---|
+| `skills/using-agent-skills/SKILL.md` | Design branch in the routing flowchart, design step in the lifecycle, 12 rows in the quick-reference table |
+| `skills/frontend-ui-engineering/SKILL.md` | One paragraph: `DESIGN.md` is the source of truth for tokens and components when it exists |
+| `.claude/commands/plan.md`, `.gemini/commands/planning.toml`, `commands/planning.toml` | Plan reads `DESIGN.md` criteria and build order for UI work |
+| `.claude/commands/build.md`, `.gemini/commands/build.toml`, `commands/build.toml` | UI tasks must use `DESIGN.md` tokens and components |
+| `evals/cases/performance-optimization.json` | One positive prompt reworded so routing stays first-rank with 12 more skills in the catalog |
+| `plugin.json`, `.codex-plugin/plugin.json`, `.claude-plugin/*.json`, `.agents/plugins/marketplace.json` | Repository and author point to this library; version 0.7.0; design keywords |
+| `README.md` | Retitled, design workflow section, skill, persona, and reference tables, credits |

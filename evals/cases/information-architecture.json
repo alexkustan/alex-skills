@@ -1,0 +1,55 @@
+{
+  "skill_name": "information-architecture",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Define the information architecture: screen inventory, navigation model, and labels in the users' own words",
+        "top_k": 1
+      },
+      {
+        "prompt": "Our navigation labels use internal jargon and users can't find features, reorganize the content into groups with user vocabulary",
+        "top_k": 1
+      },
+      {
+        "prompt": "Decide what screens exist, how they are grouped, and what the user should see first on each",
+        "top_k": 3
+      },
+      {
+        "prompt": "Pick the navigation model for this information architecture, tab bar or sidebar, and justify it for these destinations",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Map the step by step flow for resuming a session",
+        "owner": "user-flow-mapping"
+      },
+      {
+        "prompt": "Pick a color palette for the interface",
+        "owner": "design-tokens"
+      },
+      {
+        "prompt": "Write the API contract for the sessions endpoint",
+        "owner": "api-and-interface-design"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Organize these features into a navigation structure and screen inventory for students and teachers. See features.md.",
+      "expected_output": "An information architecture using the users' vocabulary with a navigation decision, screen inventory, and content priority",
+      "files": [
+        "information-architecture/features.md"
+      ],
+      "expectations": [
+        "Internal names (Cohort Provisioning Console, Adaptive Item Bank, Learner Telemetry Export) are replaced with the users' own terms from the support and search data (add my class, practice questions, download results), with a glossary",
+        "Features are grouped by user task rather than by system module, with no catch-all group such as Other or More",
+        "A navigation pattern is chosen with a stated reason, and the separate needs of students and teachers are handled",
+        "A screen inventory lists purpose, primary action, entry points, and an ordered content priority per screen",
+        "A findability walkthrough is performed for top tasks such as finding an unfinished session and downloading results, with step counts"
+      ]
+    }
+  ]
+}

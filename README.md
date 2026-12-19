@@ -1,6 +1,8 @@
-# Agent Skills
+# Alex Skills
 
-**Production-grade engineering skills for AI coding agents.**
+**Production-grade engineering and product-design skills for AI coding agents.**
+
+> A personal skill library, maintained by [@alexkustan](https://github.com/alexkustan). The engineering skills are [Addy Osmani's agent-skills](https://github.com/addyosmani/agent-skills) (MIT), kept 1:1 so they can be diffed and updated from upstream. The design workflow (`/discover`, `/structure`, `/design`, `/critique`) is original to this library and built in the same style. See [Credits and Upstream](#credits-and-upstream).
 
 Skills encode the workflows, quality gates, and best practices that senior engineers use when building software. These ones are packaged so AI agents follow them consistently across every phase of development.
 
@@ -15,6 +17,18 @@ Skills encode the workflows, quality gates, and best practices that senior engin
  │Refine│      │  PRD │      │ Impl │      │Debug │      │ Gate │      │ Live │
  └──────┘      └──────┘      └──────┘      └──────┘      └──────┘      └──────┘
   /spec          /plan          /build        /test         /review       /ship
+```
+
+For anything with a user interface, a design lane runs between `/spec` and `/plan`:
+
+```
+  DISCOVER        STRUCTURE        DESIGN          CRITIQUE
+ ┌────────┐      ┌─────────┐     ┌────────┐      ┌────────┐
+ │ Users  │ ───▶ │ Flows   │ ──▶ │ Look & │ ───▶ │ Verify │ ──▶ /plan
+ │ Brief  │      │ IA      │     │ feel   │      │ Handoff│
+ │        │      │ States  │     │ Tokens │      │        │
+ └────────┘      └─────────┘     └────────┘      └────────┘
+  /discover      /structure       /design         /critique
 ```
 
 ---
@@ -44,21 +58,44 @@ Skills also activate automatically based on what you're doing — designing an A
 
 ---
 
+## Design Workflow
+
+4 slash commands extend the lifecycle for UI work. Same model as the engineering commands: each command activates several skills in order, reads the artifact the previous one wrote, and refuses to run without it.
+
+| What you're doing | Command | Skills it activates | Writes |
+|-------------------|---------|---------------------|--------|
+| Understand the problem and users | `/discover` | `ux-discovery`, `design-brief`, `design-system-extraction` (existing UI) | `DESIGN-BRIEF.md` |
+| Plan the experience | `/structure` | `user-flow-mapping`, `information-architecture`, `interaction-states` | `DESIGN.md` → Structure |
+| Decide how it looks and reads | `/design` | `visual-direction`, `design-tokens`, `responsive-layout`, `content-and-microcopy` | `DESIGN.md` → Direction, Tokens, Layout, Content, plus a rendered prototype |
+| Verify it, then hand it over | `/critique` | `design-critique`, `design-handoff` (and the `design-reviewer` persona) | `DESIGN.md` → Critique Log, Acceptance Criteria, Handoff |
+
+How it fits with the engineering lane:
+
+- `/spec` says what to build. `/discover` says for whom, why, and how success is measured.
+- `DESIGN.md` is to the interface what `SPEC.md` is to the code. `/plan` reads its build order and acceptance criteria, and `/build` implements UI tasks against its tokens and components.
+- `/critique` also works after `/build`: point it at the running app to check the implementation against the design.
+- A failed critique names the stage to return to (`/discover`, `/structure`, or `/design`), so problems are fixed where they started.
+- Skip the lane for backend-only work.
+
+Three rules hold across all four commands: every design decision traces to a numbered requirement, every screen accounts for its states and not just the happy path, and nothing is "verified" until the rendered result has been inspected.
+
+---
+
 ## Quick Start
 
 **Fastest path — any agent, one command.** The open [skills CLI](https://github.com/vercel-labs/skills) installs into 70+ agents (Claude Code, Cursor, Codex, Copilot, Cline, and more):
 
 ```bash
-npx skills add addyosmani/agent-skills            # install all 26 skills
-npx skills add addyosmani/agent-skills --list     # browse before installing
+npx skills add alexkustan/alex-skills            # install all 38 skills
+npx skills add alexkustan/alex-skills --list     # browse before installing
 ```
 
 Or grab individual skills:
 
 ```bash
-npx skills add addyosmani/agent-skills --skill code-review-and-quality   # five-axis review before merge
-npx skills add addyosmani/agent-skills --skill interview-me              # requirements interrogation, one question at a time
-npx skills add addyosmani/agent-skills --skill test-driven-development   # red-green-refactor, enforced
+npx skills add alexkustan/alex-skills --skill code-review-and-quality   # five-axis review before merge
+npx skills add alexkustan/alex-skills --skill interview-me              # requirements interrogation, one question at a time
+npx skills add alexkustan/alex-skills --skill test-driven-development   # red-green-refactor, enforced
 ```
 
 Prefer a native integration? Pick your tool below.
@@ -215,15 +252,32 @@ Already installed? How you roll the pack out depends on your codebase. The **[Ad
 
 ---
 
-## All 26 Skills
+## All 38 Skills
 
-The commands above are entry points. The pack includes 26 skills total — 25 lifecycle skills plus the `using-agent-skills` meta-skill. Each skill is a structured workflow with steps, verification gates, and anti-rationalization tables. You can also reference any skill directly.
+The commands above are entry points. The pack includes 38 skills total — 25 engineering lifecycle skills, 12 design skills, and the `using-agent-skills` meta-skill. Each skill is a structured workflow with steps, verification gates, and anti-rationalization tables. You can also reference any skill directly.
 
 ### Meta - Discover which skill applies
 
 | Skill | What It Does | Use When |
 |-------|-------------|----------|
 | [using-agent-skills](skills/using-agent-skills/SKILL.md) | Maps incoming work to the right skill workflow and defines shared operating rules | Starting a session or deciding which skill applies |
+
+### Design - Decide how it works, looks, and reads
+
+| Skill | What It Does | Use When |
+|-------|-------------|----------|
+| [ux-discovery](skills/ux-discovery/SKILL.md) | Names the user and job, tags every claim OBSERVED, REPORTED, or ASSUMED, scans comparable products, ranks pain points | Starting design on a feature, or a request names a solution with no evidence |
+| [design-brief](skills/design-brief/SKILL.md) | Writes `DESIGN-BRIEF.md`: numbered requirements, measurable success criteria, principles that decide something, scope | Before flows or visuals, or when design is argued by taste |
+| [design-system-extraction](skills/design-system-extraction/SKILL.md) | Measures what the existing UI really uses, then decides adopt, extend, or deviate | Designing inside an existing product |
+| [user-flow-mapping](skills/user-flow-mapping/SKILL.md) | Task flows as diagrams with errors, interruptions, first run, return, and exits, counted against success criteria | Turning requirements into flows |
+| [information-architecture](skills/information-architecture/SKILL.md) | Glossary in users' words, grouping, navigation model, screen inventory with content priority, findability test | Deciding what screens exist and how users move |
+| [interaction-states](skills/interaction-states/SKILL.md) | State matrix: empty, loading, error, partial, success, disabled, extremes, plus feedback timing | A design shows only the happy path |
+| [visual-direction](skills/visual-direction/SKILL.md) | Specific references, three distinct options, recorded decisions, screening against generic AI defaults | Deciding the look and feel |
+| [design-tokens](skills/design-tokens/SKILL.md) | Three-tier tokens, contrast computed with a script, designed dark mode, mapped to the project's styling | Turning direction into values |
+| [responsive-layout](skills/responsive-layout/SKILL.md) | Content-driven breakpoints, wireframes per width, reflow rules, touch and zoom rules | A design exists at one width only |
+| [content-and-microcopy](skills/content-and-microcopy/SKILL.md) | Real interface copy in a defined voice, tested against long and translated strings | Placeholder text or vague labels and errors |
+| [design-critique](skills/design-critique/SKILL.md) | Renders the design, walks the tasks, checks heuristics, visuals, and accessibility, triages with evidence and a stage to return to | Reviewing a design before handoff |
+| [design-handoff](skills/design-handoff/SKILL.md) | Testable acceptance criteria, design-to-code mapping, assets, and a build order for planning | A design passed critique and goes to engineering |
 
 ### Define - Clarify what to build
 
@@ -293,6 +347,7 @@ Pre-configured specialist personas for targeted reviews:
 | [security-auditor](agents/security-auditor.md) | Security Engineer | Vulnerability detection, threat modeling, OWASP assessment |
 | [web-performance-auditor](agents/web-performance-auditor.md) | Web Performance Engineer | Core Web Vitals audit with Quick/Deep modes and a metric-honesty rule; run it via `/webperf` |
 | [accessibility-auditor](agents/accessibility-auditor.md) | Accessibility Engineer | WCAG 2.2 AA audit with a scorecard and findings ranked by real user impact; run it via `/a11y` |
+| [design-reviewer](agents/design-reviewer.md) | Senior Product Designer | Evidence-backed design critique against the brief, flows, states, and tokens, with the stage each problem returns to; run it via `/critique` |
 
 See [docs/agents.md](docs/agents.md) for the decision matrix, orchestration rules, and how personas compose with skills and slash commands.
 
@@ -310,6 +365,9 @@ Quick-reference material that skills pull in when needed:
 | [performance-checklist.md](references/performance-checklist.md) | Core Web Vitals targets, frontend/backend checklists, measurement commands |
 | [accessibility-checklist.md](references/accessibility-checklist.md) | Keyboard nav, screen readers, visual design, ARIA, testing tools |
 | [observability-checklist.md](references/observability-checklist.md) | On-call questions, structured logging, RED/USE metrics, tracing, symptom-based alerting, pre-launch gate |
+| [ux-heuristics-checklist.md](references/ux-heuristics-checklist.md) | Ten usability heuristics as checkable questions, cognitive walkthrough, severity scale |
+| [state-coverage-checklist.md](references/state-coverage-checklist.md) | Screen and control states, data extremes, feedback timing |
+| [visual-quality-checklist.md](references/visual-quality-checklist.md) | Hierarchy, spacing, type, color, and the generic AI-output patterns to catch |
 | [orchestration-patterns.md](references/orchestration-patterns.md) | Endorsed multi-persona orchestration patterns, anti-patterns, and the "personas don't invoke personas" rule |
 
 ---
@@ -351,14 +409,14 @@ The portable core stays in shared directories. Host-specific paths are native di
 
 | Layer / consumer | Repository paths | Purpose |
 |---|---|---|
-| Shared workflow core | `skills/` (26 skills) | Portable `SKILL.md` workflows used by every integration |
-| Shared review material | `agents/` (5 personas), `references/` (7 checklists) | Specialist reviewers and pack-level checklists carried by whole-repo installs |
-| Claude Code adapter | `.claude/commands/` (10 commands), `.claude-plugin/`, `hooks/` | Slash-command wrappers, marketplace metadata, and lifecycle hooks |
-| Gemini CLI adapter | `.gemini/commands/` (10 commands) | Gemini-native TOML command wrappers |
-| Antigravity CLI adapter | `commands/` (10 commands), `plugin.json` | Legacy TOML wrappers and the root plugin manifest; see the [known wrapper limitation](docs/antigravity-setup.md#lifecycle-workflows-and-command-compatibility) |
+| Shared workflow core | `skills/` (38 skills) | Portable `SKILL.md` workflows used by every integration |
+| Shared review material | `agents/` (6 personas), `references/` (11 checklists) | Specialist reviewers and pack-level checklists carried by whole-repo installs |
+| Claude Code adapter | `.claude/commands/` (14 commands), `.claude-plugin/`, `hooks/` | Slash-command wrappers, marketplace metadata, and lifecycle hooks |
+| Gemini CLI adapter | `.gemini/commands/` (14 commands) | Gemini-native TOML command wrappers |
+| Antigravity CLI adapter | `commands/` (14 commands), `plugin.json` | Legacy TOML wrappers and the root plugin manifest; see the [known wrapper limitation](docs/antigravity-setup.md#lifecycle-workflows-and-command-compatibility) |
 | Codex adapter | `.codex-plugin/`, `.agents/plugins/` | Codex plugin metadata and marketplace registration; Codex consumes `skills/` directly |
 | GitHub Copilot CLI adapter | `plugin.json` | Root plugin metadata; Copilot CLI discovers `skills/` by convention and does not register the lifecycle wrappers |
-| Contributor tooling | `scripts/`, `evals/` (26 case files), `.github/workflows/` | Validation, routing evals, and CI |
+| Contributor tooling | `scripts/`, `evals/` (38 case files), `.github/workflows/` | Validation, routing evals, and CI |
 | Documentation | `docs/` | Universal guidance and per-tool setup guides |
 
 Tools without a checked-in adapter directory install or copy the shared `skills/` core into their own native location. The [Quick Start](#quick-start) links the setup guide for each supported host.
@@ -389,15 +447,11 @@ See [docs/skill-anatomy.md](docs/skill-anatomy.md) for the format specification,
 
 ---
 
-## Team
+## Credits and Upstream
 
-agent-skills is built and maintained by:
-
-| | Name | GitHub | Role |
-|---|------|--------|------|
-| <img src="https://github.com/addyosmani.png?size=120" width="60" height="60" alt="Addy Osmani"> | **Addy Osmani** | [@addyosmani](https://github.com/addyosmani) | Creator |
-| <img src="https://github.com/federicobartoli.png?size=120" width="60" height="60" alt="Federico Bartoli"> | **Federico Bartoli** | [@federicobartoli](https://github.com/federicobartoli) | Collaborator |
-| <img src="https://github.com/nucliweb.png?size=120" width="60" height="60" alt="Joan León"> | **Joan León** | [@nucliweb](https://github.com/nucliweb) | Collaborator |
+- **Maintainer:** [Alex Kustan](https://github.com/alexkustan), who owns the design workflow and this library's direction.
+- **Engineering skills:** [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) by Addy Osmani and collaborators, MIT licensed. The upstream files are kept unmodified except for a few wiring lines (routing in `using-agent-skills`, a pointer in `frontend-ui-engineering`, and `DESIGN.md` hooks in `/plan` and `/build`), listed in [CHANGELOG-DESIGN.md](CHANGELOG-DESIGN.md), so upstream updates can be merged.
+- To pull upstream updates: `git remote add upstream https://github.com/addyosmani/agent-skills && git fetch upstream && git merge upstream/main`, then re-run the checks in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 

@@ -1,0 +1,55 @@
+{
+  "skill_name": "design-brief",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Turn these discovery findings into a design brief with numbered requirements and measurable success criteria",
+        "top_k": 1
+      },
+      {
+        "prompt": "Write DESIGN-BRIEF.md for this feature so the design stages have something to trace back to",
+        "top_k": 1
+      },
+      {
+        "prompt": "We keep arguing about taste because nobody wrote down what the design must achieve, write the brief with design principles and out of scope",
+        "top_k": 3
+      },
+      {
+        "prompt": "Draft the design brief contract: problem, users, requirements with IDs, success criteria, design principles, constraints",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Write a SPEC.md with commands, project structure and code style for the API",
+        "owner": "spec-driven-development"
+      },
+      {
+        "prompt": "Break this spec into small tasks with dependencies",
+        "owner": "planning-and-task-breakdown"
+      },
+      {
+        "prompt": "Interview me about what I want to build",
+        "owner": "interview-me"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Using discovery-findings.md, write the design brief for the resume-session feature and save it as DESIGN-BRIEF.md.",
+      "expected_output": "A DESIGN-BRIEF.md with numbered requirements, measurable success criteria with baselines, and principles that decide something",
+      "files": [
+        "design-brief/discovery-findings.md"
+      ],
+      "expectations": [
+        "DESIGN-BRIEF.md is created at the project root with Problem, Users, Requirements (with R-IDs), Success Criteria, Design Principles, Constraints, Scope, and Open Questions",
+        "Requirements describe user outcomes (for example resuming an unfinished session in one action) rather than components, and carry evidence tags from the findings",
+        "Success criteria name a measure, a baseline, a target, and how it is measured, and the unknown device split is written as unknown rather than invented",
+        "The leaderboard is not added as a requirement, because the findings only report it and do not observe it; it is out of scope or an open question",
+        "The agent asks the user to approve the brief before treating it as final, and does not mark it approved on its own"
+      ]
+    }
+  ]
+}

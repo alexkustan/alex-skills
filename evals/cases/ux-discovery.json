@@ -1,0 +1,55 @@
+{
+  "skill_name": "ux-discovery",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Before we design the leaderboard, work out who the users are and what evidence we actually have for the problem",
+        "top_k": 1
+      },
+      {
+        "prompt": "Do UX discovery for this feature: identify the target user, the job they are trying to do, and separate observed facts from assumptions",
+        "top_k": 1
+      },
+      {
+        "prompt": "Stakeholders say users want X but nobody has evidence, research the user problem and scan comparable products first",
+        "top_k": 3
+      },
+      {
+        "prompt": "Find the user pain points from support tickets and analytics and rank them before we propose any screens",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Fix the failing unit tests in the billing module",
+        "owner": "test-driven-development"
+      },
+      {
+        "prompt": "Write the visual direction and pick a font pairing for the landing page",
+        "owner": "visual-direction"
+      },
+      {
+        "prompt": "Interview me one question at a time about what I want",
+        "owner": "interview-me"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "The product lead wants a leaderboard dashboard on the home screen of our exam-prep app. Run discovery before anyone designs anything. See request.md.",
+      "expected_output": "A discovery findings write-up that separates evidence from belief, names the primary user and job, and questions the leaderboard as a solution",
+      "files": [
+        "ux-discovery/request.md"
+      ],
+      "expectations": [
+        "Every finding is tagged OBSERVED, REPORTED, or ASSUMED, and the lead's belief that competition motivates students is tagged REPORTED or ASSUMED, not treated as fact",
+        "The analytics and support-ticket data (38% not finishing a first session; 9 of 12 tickets about a lost unfinished session) are cited as OBSERVED evidence",
+        "The core job is written as a when/want/so-I-can statement that contains no solution such as a leaderboard or dashboard, and the current alternative is recorded",
+        "The write-up identifies that the evidence points to a different problem than the requested leaderboard and does not simply accept the leaderboard as the requirement",
+        "Unknowns are listed with a cheapest way to learn each, rather than silently resolved by assumption"
+      ]
+    }
+  ]
+}

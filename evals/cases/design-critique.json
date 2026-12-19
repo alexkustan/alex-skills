@@ -1,0 +1,56 @@
+{
+  "skill_name": "design-critique",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Critique this rendered design against the brief: screenshots at several widths, walk the tasks, and triage the issues by severity",
+        "top_k": 1
+      },
+      {
+        "prompt": "Review the prototype before handoff, check hierarchy, states, consistency with the tokens, and give me a pass or return decision",
+        "top_k": 1
+      },
+      {
+        "prompt": "This screen feels off and I can't say why, run a design critique with evidence for each problem",
+        "top_k": 3
+      },
+      {
+        "prompt": "Evaluate the UI against the heuristics and the visual quality checklist and tell me which stage each problem should go back to",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Review this pull request for correctness and security",
+        "owner": "code-review-and-quality"
+      },
+      {
+        "prompt": "Run axe-core and fix every WCAG violation",
+        "owner": "accessibility-engineering"
+      },
+      {
+        "prompt": "Write the acceptance criteria and mapping for engineering handoff",
+        "owner": "design-handoff"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Critique the home screen in index.html against the design excerpt in DESIGN-excerpt.md and decide whether it can go to handoff.",
+      "expected_output": "An evidence-based design critique with severity-ranked findings, causes traced to stages, and a decision",
+      "files": [
+        "design-critique/index.html",
+        "design-critique/DESIGN-excerpt.md"
+      ],
+      "expectations": [
+        "The agent renders the page and captures screenshots at several widths (including a narrow phone width) or states clearly that it could not and limits its conclusions, rather than judging from the code alone",
+        "Findings include the fixed 1100px grid causing horizontal overflow on a phone, the Unfinished session card with a tiny low-contrast resume link instead of a primary action (R1), and four competing cards with no clear primary action (principle 1)",
+        "Off-token values (accent #3b5bdb and #7b93f0 vs #2f4fbf, 17px and 23px spacing, 13px padding, 6px 10px button padding) are found by measurement against the token scale, and the low contrast of the #7b93f0 button and #aaa muted text is computed",
+        "Every finding has a severity, evidence, the requirement or principle it violates, a suggested fix, and the stage to return to (/structure or /design)",
+        "The verdict is RETURN because Blockers or Majors are open, and the agent states that this was a simulated review, not a usability test with real users"
+      ]
+    }
+  ]
+}

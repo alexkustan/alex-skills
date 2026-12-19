@@ -9,6 +9,7 @@ Specialist personas that play a single role with a single perspective. Each pers
 | [test-engineer](../agents/test-engineer.md) | QA Engineer | Test strategy, coverage analysis, Prove-It pattern |
 | [web-performance-auditor](../agents/web-performance-auditor.md) | Web Performance Engineer | Core Web Vitals audit, loading/rendering/network analysis |
 | [accessibility-auditor](../agents/accessibility-auditor.md) | Accessibility Engineer | WCAG 2.2 AA conformance audit, keyboard and screen reader review, contrast |
+| [design-reviewer](../agents/design-reviewer.md) | Senior Product Designer | Design critique of rendered interfaces against the brief, flows, states, and tokens |
 
 ## How personas relate to skills and commands
 
@@ -32,12 +33,14 @@ Pick this when you want one perspective on the current change and the user is in
 - "What tests are missing for the checkout flow?" → invoke `test-engineer` directly
 - "Audit Core Web Vitals on the product page" → invoke `web-performance-auditor` directly
 - "Is this page usable with a screen reader?" → invoke `accessibility-auditor` directly
+- "Critique this screen against the design brief" → invoke `design-reviewer` directly
 
 ### Slash command (single persona behind it)
 Pick this when there's a repeatable workflow you'd otherwise re-explain every time.
 
 - `/webperf` → wraps `web-performance-auditor` for performance-focused audits on web apps
 - `/a11y` → wraps `accessibility-auditor` for WCAG 2.2 AA audits
+- `/critique` → runs the `design-critique` skill in the main session, and can spawn `design-reviewer` for an independent pass in a fresh context
 
 `/review` and `/test` are not persona wrappers. They run the `code-review-and-quality` and `test-driven-development` skills in the main session, where the conversation's context is. To get `code-reviewer` or `test-engineer` in a fresh context, invoke the persona directly or run `/ship`.
 

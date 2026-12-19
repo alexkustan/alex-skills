@@ -1,0 +1,1 @@
+We are adding a "Study plan" page to this app. Before anyone designs it, work out what visual system the app already has so the new page matches it. Files: styles.css and Button.tsx are the relevant source. The app uses no component library.

@@ -1,12 +1,12 @@
 {
   "name": "agent-skills",
-  "version": "0.6.20",
-  "description": "Production-grade engineering skills for AI coding agents — covering the full software development lifecycle from spec to ship.",
+  "version": "0.7.0",
+  "description": "Production-grade engineering skills for AI coding agents — covering the full software development lifecycle from spec to ship, with a product design workflow (discover, structure, design, critique).",
   "author": {
-    "name": "Addy Osmani"
+    "name": "Alex Kustan"
   },
-  "homepage": "https://github.com/addyosmani/agent-skills",
-  "repository": "https://github.com/addyosmani/agent-skills",
+  "homepage": "https://github.com/alexkustan/alex-skills",
+  "repository": "https://github.com/alexkustan/alex-skills",
   "license": "MIT",
   "commands": ["./.claude/commands", "./commands"],
   "skills": "./skills",

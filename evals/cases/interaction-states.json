@@ -1,0 +1,55 @@
+{
+  "skill_name": "interaction-states",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Define the empty, loading, and error states for each screen, the design only shows the happy path",
+        "top_k": 1
+      },
+      {
+        "prompt": "Build the state matrix for this screen, including partial states, data extremes, and what is preserved on error",
+        "top_k": 1
+      },
+      {
+        "prompt": "What does the user see while it loads, when there is no data, and when the request fails, specify every state",
+        "top_k": 3
+      },
+      {
+        "prompt": "Specify the control states and feedback timing, hover, focus, disabled, loading, and how destructive actions are undone",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Map the user flow from landing to checkout",
+        "owner": "user-flow-mapping"
+      },
+      {
+        "prompt": "Implement the spinner component with React hooks and tests",
+        "owner": "frontend-ui-engineering"
+      },
+      {
+        "prompt": "Decide the type scale and spacing tokens",
+        "owner": "design-tokens"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "The topic practice list has only the happy path drawn. Specify all the states. See screen-spec.md.",
+      "expected_output": "A complete state matrix for the topic list covering empty, loading, error, partial, success, extremes, and control states",
+      "files": [
+        "interaction-states/screen-spec.md"
+      ],
+      "expectations": [
+        "Empty states are split into first use, no search results, and cleared, each with what the user sees and the next action, not a blank area",
+        "Loading and error states say what stays visible, the timeout and failure path, how to recover, and that the search text and scroll position are preserved",
+        "Data extremes are specified, including the 300+ topic case for teachers (pagination or virtualization and search behavior) and very long topic names",
+        "Control states for the Practice button and search box are specified, including focus and a disabled or loading state that prevents double submission",
+        "Cells that do not apply are marked not applicable with a reason, and assistive technology announcements are specified for asynchronous updates"
+      ]
+    }
+  ]
+}

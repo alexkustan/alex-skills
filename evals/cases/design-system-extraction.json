@@ -1,0 +1,57 @@
+{
+  "skill_name": "design-system-extraction",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Inventory the existing design system in this codebase before we add a new page: colors, type, spacing, components",
+        "top_k": 1
+      },
+      {
+        "prompt": "Extract the tokens and components the app already uses so the new feature matches the current style",
+        "top_k": 1
+      },
+      {
+        "prompt": "Work out what visual system this product already has and whether to adopt, extend, or deviate from it",
+        "top_k": 1
+      },
+      {
+        "prompt": "Find the inconsistencies in our existing UI styles, near-duplicate colors and drifting radii, before designing on top of them",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Define semantic color tokens and a type scale for the approved visual direction",
+        "owner": "design-tokens"
+      },
+      {
+        "prompt": "Optimize the bundle size of the frontend",
+        "owner": "performance-optimization"
+      },
+      {
+        "prompt": "Choose a visual direction and pick three reference sites",
+        "owner": "visual-direction"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "We are adding a Study plan page. Work out what visual system the app already has. See TASK.md.",
+      "expected_output": "A design system extraction that measures real usage, finds drift, and decides adopt, extend, or deviate",
+      "files": [
+        "design-system-extraction/TASK.md",
+        "design-system-extraction/styles.css",
+        "design-system-extraction/Button.tsx"
+      ],
+      "expectations": [
+        "Colors are counted from actual usage and near-duplicates are grouped (for example #2f5bea and #2c58e6 as one drifting accent; #e4e6ec and #e5e7ee as one border color)",
+        "The inventory records the button and card variants found, including the duplicated border radius values (10px vs 12px cards) and the hardcoded values duplicated in Button.tsx",
+        "Missing states are called out, such as no focus style, no disabled style, and the low-contrast muted gray text",
+        "A decision of Adopt, Extend, or Deviate is recorded per area, and any Deviate cites a requirement or accessibility failure",
+        "The agent states that rendered screens are needed to complete the extraction, or renders them, rather than concluding from code alone"
+      ]
+    }
+  ]
+}

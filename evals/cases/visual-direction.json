@@ -1,0 +1,55 @@
+{
+  "skill_name": "visual-direction",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Choose a visual direction for this product with specific references, it keeps looking like a generic AI template",
+        "top_k": 1
+      },
+      {
+        "prompt": "Propose three distinct visual directions that differ on density, tone and typography, and let me choose",
+        "top_k": 1
+      },
+      {
+        "prompt": "Decide what the interface should look and feel like: type, color roles, shape, and motion character, tied to our principles",
+        "top_k": 3
+      },
+      {
+        "prompt": "Screen the design against generic AI default patterns like purple gradients and nested cards",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Define the spacing scale and contrast checked color tokens",
+        "owner": "design-tokens"
+      },
+      {
+        "prompt": "Specify the layout at mobile and desktop widths",
+        "owner": "responsive-layout"
+      },
+      {
+        "prompt": "Write the copy for the empty state and error messages",
+        "owner": "content-and-microcopy"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Decide the visual direction for the redesign. See brief.md. Do not build anything yet.",
+      "expected_output": "Distinct visual directions grounded in specific references and the brief's principles, presented for the user to choose",
+      "files": [
+        "visual-direction/brief.md"
+      ],
+      "expectations": [
+        "References are described by specific, observable attributes (type pairing, density, accent usage, shape language), not adjectives like clean and modern",
+        "Three directions are proposed that differ on named axes (such as density, tone, contrast, form, type voice), each with a rationale citing a brief principle and a main risk",
+        "The agent stops and asks the user to choose rather than choosing for them",
+        "The proposal addresses the audience (anxious 17-19 year olds on phones) and the principles (progress over performance, calm, one next thing)",
+        "Generic defaults (gradient hero, nested cards, uniform three-column grid, single typeface at every level) are screened and either avoided or recorded as deliberate"
+      ]
+    }
+  ]
+}

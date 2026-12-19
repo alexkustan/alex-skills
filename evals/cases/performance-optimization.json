@@ -27,7 +27,7 @@
         "top_k": 1
       },
       {
-        "prompt": "Why is this function slow? Here is the code.",
+        "prompt": "Why is this code slow and how do I make it fast? Here is the code.",
         "top_k": 1
       }
     ],

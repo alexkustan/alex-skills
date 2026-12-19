@@ -30,6 +30,8 @@ The agent should automatically map user intent to skills:
 - Refactoring / simplification → `code-simplification`
 - API or interface design → `api-and-interface-design`
 - UI work → `frontend-ui-engineering`
+- Designing a user interface (users, flows, screens, states, look and feel, copy) → the design lane: `ux-discovery` and `design-brief` (/discover), `user-flow-mapping`, `information-architecture`, `interaction-states` (/structure), `visual-direction`, `design-tokens`, `responsive-layout`, `content-and-microcopy` (/design), `design-critique`, `design-handoff` (/critique)
+- Existing UI to match → `design-system-extraction`
 - Accessibility audit / a11y review → `accessibility-engineering`
 
 ### Lifecycle Mapping (Implicit Commands)

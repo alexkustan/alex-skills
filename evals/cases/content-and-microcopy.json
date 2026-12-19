@@ -1,0 +1,55 @@
+{
+  "skill_name": "content-and-microcopy",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Replace the placeholder text and lorem ipsum with real interface copy in a defined voice",
+        "top_k": 1
+      },
+      {
+        "prompt": "Rewrite the button labels, error messages, empty states, and confirmations so they are specific and actionable",
+        "top_k": 1
+      },
+      {
+        "prompt": "Write the microcopy for this screen and test how translated and long strings affect the layout",
+        "top_k": 1
+      },
+      {
+        "prompt": "The error messages just say invalid input, fix the UX writing and keep one term per concept",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Define the glossary and navigation labels for the product structure",
+        "owner": "information-architecture"
+      },
+      {
+        "prompt": "Specify the loading and error states for each screen",
+        "owner": "interaction-states"
+      },
+      {
+        "prompt": "Add structured logging and RED metrics to the payment service",
+        "owner": "observability-and-instrumentation"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Rewrite the draft copy in screen-copy.md so it is ready for design review.",
+      "expected_output": "Real, specific interface copy that fixes the vague labels and errors and survives translation",
+      "files": [
+        "content-and-microcopy/screen-copy.md"
+      ],
+      "expectations": [
+        "Buttons use verb plus object (for example Save session, Resume session) in place of Submit, OK, and Click here, and the delete confirmation names the consequence in the button label",
+        "The password error says what is wrong and how to fix it, the server error says what happened and what to do next without a bare error code, and the empty state explains why it is empty and offers a next action",
+        "One term is used for the concept (session, per the glossary), replacing quiz, test, and practice round, and lorem ipsum is replaced by real text",
+        "Sign-up fields have persistent visible labels rather than placeholders as labels",
+        "The 120px button width and German and Polish expansion are addressed with a layout rule or tested longest strings, not ignored"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "skill_name": "responsive-layout",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "This dashboard was only designed at desktop width, specify how the layout reflows at mobile and tablet breakpoints",
+        "top_k": 1
+      },
+      {
+        "prompt": "Write the responsive layout rules: breakpoints, grid, what stacks, what truncates, and touch target sizes",
+        "top_k": 1
+      },
+      {
+        "prompt": "The table is unusable on phones, define the reflow strategy and wireframes at each width",
+        "top_k": 3
+      },
+      {
+        "prompt": "Specify layout wireframes at 360, 768, 1024 and 1440 and make sure no primary action disappears at small sizes",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Define the empty and loading states for the dashboard",
+        "owner": "interaction-states"
+      },
+      {
+        "prompt": "Pick the navigation pattern and screen inventory",
+        "owner": "information-architecture"
+      },
+      {
+        "prompt": "Profile the slow database queries and fix the N+1 query pattern",
+        "owner": "performance-optimization"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "The progress dashboard was only designed at 1440px, and 75% of users are on mobile. Specify the responsive layout. See dashboard-spec.md.",
+      "expected_output": "Responsive layout specification starting from the narrowest width with wireframes, reflow rules, and touch rules",
+      "files": [
+        "responsive-layout/dashboard-spec.md"
+      ],
+      "expectations": [
+        "The design starts from the narrowest width (about 360px) and breakpoints are justified by content, not device names",
+        "Wireframes or text layouts are given at multiple widths, with narrow-width content order following content priority (the Resume action first), not desktop source order",
+        "The eight-column table has an explicit mobile strategy such as stacked cards or priority columns, with columns ranked, and the sidebar navigation has a stated mobile transformation",
+        "No primary action is hidden at any width, and the Resume button remains reachable and prominent on mobile",
+        "Touch targets (at least 24 CSS px, with 44 preferred for primary controls), reflow at 320px and 200% zoom, and no hover-only controls are specified"
+      ]
+    }
+  ]
+}

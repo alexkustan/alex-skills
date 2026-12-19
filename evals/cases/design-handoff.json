@@ -1,0 +1,55 @@
+{
+  "skill_name": "design-handoff",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "The design passed critique, write the design acceptance criteria and handoff for engineering",
+        "top_k": 1
+      },
+      {
+        "prompt": "Create the implementation contract from the verified design: acceptance criteria, component mapping, assets, and build order",
+        "top_k": 1
+      },
+      {
+        "prompt": "Engineers keep drifting from our designs, write testable design acceptance criteria tied to requirement IDs",
+        "top_k": 3
+      },
+      {
+        "prompt": "Map the design to existing components and tokens and recommend vertical slices for the planning step",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Break the spec into tasks with dependencies and checkpoints",
+        "owner": "planning-and-task-breakdown"
+      },
+      {
+        "prompt": "Critique the rendered design and triage the issues",
+        "owner": "design-critique"
+      },
+      {
+        "prompt": "Write an ADR for choosing the database",
+        "owner": "documentation-and-adrs"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "The Resume session design passed critique. Write the handoff for engineering using DESIGN.md.",
+      "expected_output": "Design acceptance criteria, a code mapping, and a build order that engineering can implement and check",
+      "files": [
+        "design-handoff/DESIGN.md"
+      ],
+      "expectations": [
+        "Acceptance criteria are pass or fail statements tied to requirement IDs (R1, R2) and cover states, the 360px layout, keyboard operation, and token usage, with no vague criteria like looks polished",
+        "A mapping table lists reuse versus new components with file paths and notes: Button is reused, while ProgressBar, Skeleton, and ResumeCard are new and need props, variants, and states",
+        "The open Minor (legend contrast 3.8:1) and Polish issues are carried forward with an owner and a disposition",
+        "A recommended build order of vertical slices is given (primary resume flow with its states first), as a suggestion for planning rather than a task list",
+        "The agent writes the sections into DESIGN.md and asks before adding any link to the spec, rather than rewriting the spec"
+      ]
+    }
+  ]
+}

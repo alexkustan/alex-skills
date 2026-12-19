@@ -1,0 +1,55 @@
+{
+  "skill_name": "user-flow-mapping",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Map the user flows for each Must requirement including errors, interruptions, and first run",
+        "top_k": 1
+      },
+      {
+        "prompt": "Draw the task flow with entry points, decision points, and exit paths before we design any screens",
+        "top_k": 1
+      },
+      {
+        "prompt": "This flow has too many steps and dead ends, map the journey and count the steps against our success criteria",
+        "top_k": 3
+      },
+      {
+        "prompt": "Create a Mermaid flow diagram for the resume-session task with error and return branches",
+        "top_k": 1
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Decide the navigation model and name the top-level sections",
+        "owner": "information-architecture"
+      },
+      {
+        "prompt": "Specify the loading and empty states for each screen",
+        "owner": "interaction-states"
+      },
+      {
+        "prompt": "Write a test for the login endpoint",
+        "owner": "test-driven-development"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "Map the user flows for the approved brief in design-brief.md.",
+      "expected_output": "Flow maps with diagrams, step counts, and branches for each Must requirement",
+      "files": [
+        "user-flow-mapping/design-brief.md"
+      ],
+      "expectations": [
+        "A flow exists for each Must requirement (R1 to R4), each with trigger, entry points, preconditions, and success and failure end states",
+        "Each flow is drawn as a diagram (Mermaid or equivalent) with decision points and labeled edges, plus a step count compared against success criterion S1",
+        "Error, interruption, return, first-run, and exit branches are present, including what is saved when the student leaves mid-session (R4)",
+        "Steps cite requirement IDs, and any step with no requirement is flagged for removal",
+        "The output is written under a Structure section of DESIGN.md and does not choose colors, fonts, or visual layouts"
+      ]
+    }
+  ]
+}
