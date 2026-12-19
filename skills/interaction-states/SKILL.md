@@ -70,6 +70,17 @@ For each state change that is not a navigation, say how it is announced: a live 
 
 Save the matrix under `### States` in `## Structure` in `DESIGN.md`.
 
+## Supporting References
+
+The canonical state models and the failure-recovery patterns behind the matrix.
+
+| File | Read it when |
+|---|---|
+| [states-coverage.md](references/states-coverage.md) | Step 2: per-component-type state matrices (data fetcher, form, modal) with pass and fail examples |
+| [interaction.md](references/interaction.md) | Steps 2-4: the full 8-state model, feedback and latency defaults, overlays, selection, search, and attention devices |
+| [state-and-transitions.md](references/state-and-transitions.md) | A component has real state-machine logic, gestures, keyboard handling, or drag-and-drop |
+| [error-prevention.md](references/error-prevention.md) | Step 2 and 4: the prevention hierarchy, undo versus confirm, inline validation, empty and loading patterns, and recovery flows |
+
 ## Common Rationalizations
 
 | Rationalization | Reality |

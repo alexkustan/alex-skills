@@ -449,6 +449,8 @@ See [docs/skill-anatomy.md](docs/skill-anatomy.md) for the format specification,
 
 ## Credits and Upstream
 
+Vendored design references and their licenses are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+
 - **Maintainer:** [Alex Kustan](https://github.com/alexkustan), who owns the design workflow and this library's direction.
 - **Engineering skills:** [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) by Addy Osmani and collaborators, MIT licensed. The upstream files are kept unmodified except for a few wiring lines (routing in `using-agent-skills`, a pointer in `frontend-ui-engineering`, and `DESIGN.md` hooks in `/plan` and `/build`), listed in [CHANGELOG-DESIGN.md](CHANGELOG-DESIGN.md), so upstream updates can be merged.
 - To pull upstream updates: `git remote add upstream https://github.com/addyosmani/agent-skills && git fetch upstream && git merge upstream/main`, then re-run the checks in [CONTRIBUTING.md](CONTRIBUTING.md).

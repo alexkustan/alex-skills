@@ -75,6 +75,18 @@ Give `/plan` a suggested order of **vertical slices** that each deliver somethin
 
 Write `## Design Acceptance Criteria` and `## Handoff` in `DESIGN.md`. Then add one line to the project's spec pointing to the design contract (for example "Design: see DESIGN.md. UI tasks must satisfy its Design Acceptance Criteria."), after asking the user. Do not rewrite the spec. Confirm the handoff with the user before finishing.
 
+## Supporting References
+
+Process depth and the checklist.
+
+| File | Read it when |
+|---|---|
+| [handoff.md](references/handoff.md) | Steps 2-4: the per-screen frontend-ready spec package and the compact machine-readable companion |
+| [handoff-process.md](references/handoff-process.md) | Step 5 and 7: preparation, delivery meeting, and follow-through so engineers never have to guess |
+| [design-qa.md](references/design-qa.md) | After build: verifying the implementation matches the design specs |
+| [documentation-standards.md](references/documentation-standards.md) | Organizing, naming, and versioning the design files and docs |
+| [handoff-checklist-template.md](templates/handoff-checklist-template.md) | Step 1: a pre-handoff completeness checklist |
+
 ## Common Rationalizations
 
 | Rationalization | Reality |

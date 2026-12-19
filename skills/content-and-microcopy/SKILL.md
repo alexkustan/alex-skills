@@ -73,6 +73,18 @@ Check that text works when read aloud: links and buttons make sense out of conte
 
 Write `## Content` in `DESIGN.md`: the voice attributes, the glossary, the formatting rules, and a copy table by screen, element, and state with the final text and any length constraints. Engineering uses this table, so it is the source of strings, not the screenshots.
 
+## Supporting References
+
+Pattern libraries and checklists for interface text.
+
+| File | Read it when |
+|---|---|
+| [content.md](references/content.md) | Steps 1-3: UI content as design material: labels, actions, status, errors, empty states, notifications, and i18n length budgets |
+| [patterns-detailed.md](references/patterns-detailed.md) | Step 3: extended before-and-after examples of titles, buttons, errors, and empty states across three voices |
+| [voice-chart-template.md](references/voice-chart-template.md) | Step 1: a template for defining voice attributes and tone by situation |
+| [content-usability-checklist.md](references/content-usability-checklist.md) | Verification: a 0-10 rubric for rating the finished copy |
+| [writing-accessibility-guidelines.md](references/writing-accessibility-guidelines.md) | Step 5: writing for screen readers, cognitive accessibility, and plain language |
+
 ## Common Rationalizations
 
 | Rationalization | Reality |

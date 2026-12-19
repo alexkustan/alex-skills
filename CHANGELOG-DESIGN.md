@@ -23,3 +23,7 @@ What this library adds to, and changes in, the upstream [addyosmani/agent-skills
 | `evals/cases/performance-optimization.json` | One positive prompt reworded so routing stays first-rank with 12 more skills in the catalog |
 | `plugin.json`, `.codex-plugin/plugin.json`, `.claude-plugin/*.json`, `.agents/plugins/marketplace.json` | Repository and author point to this library; version 0.7.0; design keywords |
 | `README.md` | Retitled, design workflow section, skill, persona, and reference tables, credits |
+
+## Phase 1: vendored design references
+
+53 reference and template files from MIT-licensed design skill packs now sit under the design skills' `references/` and `templates/` folders, each with a provenance header. Three shared catalogs (`references/anti-defaults.md`, `references/ai-design-tells.md`, `references/design-accessibility-floors.md`) are synced into the skills that link them. Each design SKILL.md has a "Supporting References" table saying when to read each file. Sources, commits, and licenses: [THIRD_PARTY.md](THIRD_PARTY.md).

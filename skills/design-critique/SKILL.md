@@ -87,6 +87,24 @@ Every finding must cite evidence you observed: a screenshot path, a measured val
 
 State clearly what this review was and was not: a simulated walkthrough and inspection by the reviewer, not a usability test with real users. If real users are available, propose a short moderated test: five participants from the primary user group, one task per flow, and measure task success, time on task, and errors against the success criteria. Append the report to `## Critique Log` in `DESIGN.md` with the date, the screens and states covered, and the findings table.
 
+## Supporting References
+
+Method depth, templates, and rendered-probe recipes.
+
+| File | Read it when |
+|---|---|
+| [critique.md](references/critique.md) | Steps 1-7: severity tiers, the false-positive filter, evidence rules for rendered review, and the Before/After/Why output contract |
+| [heuristics-and-laws.md](references/heuristics-and-laws.md) | Step 3: the ten heuristics expanded with examples, plus the UX laws |
+| [interaction-design-principles.md](references/interaction-design-principles.md) | Step 3 and 4: evaluating behavior quality beyond individual patterns |
+| [visual-design-principles.md](references/visual-design-principles.md) | Step 4: hierarchy, contrast, spacing, and typography judged by principle instead of taste |
+| [design-patterns-catalog.md](references/design-patterns-catalog.md) | A finding involves a pattern choice: when to use it, when not to, and common misapplications |
+| [design-critique-template.md](templates/design-critique-template.md) | Step 7: the report template |
+| [heuristic-evaluation-template.md](templates/heuristic-evaluation-template.md) | A scored heuristic evaluation is requested |
+| [axe-scan.md](references/probes/axe-scan.md) | Step 5: automated accessibility scan per theme (more probes in references/probes/: focus-walk, target-size, viewport-stress, layout-shift, theme-locale-matrix, web-vitals, console-network, failure-injection) |
+| [visual-quality-checklist.md](references/shared/visual-quality-checklist.md) | Step 4: the checklist for visual passes |
+| [anti-defaults.md](references/shared/anti-defaults.md) | Step 4: the generic-pattern catalog, when a finding may be an unchosen default |
+| [design-accessibility-floors.md](references/shared/design-accessibility-floors.md) | Step 5: the numeric accessibility floors every P0 check uses |
+
 ## Common Rationalizations
 
 | Rationalization | Reality |

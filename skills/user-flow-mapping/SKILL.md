@@ -91,6 +91,17 @@ Check each flow against:
 
 Cite requirement IDs on the steps they serve. Put results in the `### Flows` part of `## Structure` in `DESIGN.md`, with the diagram, the step list, branch notes, and a step count against the success criterion.
 
+## Supporting References
+
+Notation and deeper journey methods.
+
+| File | Read it when |
+|---|---|
+| [journeys.md](references/journeys.md) | Steps 2-4: breadboards, task flows, and the edge cases every flow must name (entry, error, interruption, deceptive-pattern check) |
+| [flow-diagramming-visual-vocabulary.md](references/flow-diagramming-visual-vocabulary.md) | You need a standard notation for pages, decisions, and flows beyond Mermaid defaults |
+| [customer-journey-maps.md](references/customer-journey-maps.md) | The task spans several touchpoints or sessions and you need emotions and pain points per stage |
+| [service-blueprints.md](references/service-blueprints.md) | The flow depends on backstage processes or other people (support, fulfillment, handoffs) the user never sees |
+
 ## Common Rationalizations
 
 | Rationalization | Reality |

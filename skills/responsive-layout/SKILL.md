@@ -91,6 +91,18 @@ If the product serves expert, data-heavy use, define a compact density option fr
 
 Save `## Layout` in `DESIGN.md`: breakpoints, primitives, per-screen wireframes and reflow tables, touch and zoom rules.
 
+## Supporting References
+
+Layout craft and per-surface conventions.
+
+| File | Read it when |
+|---|---|
+| [layout-composition.md](references/layout-composition.md) | Steps 2-3: grid, spacing rhythm, hierarchy, density, alignment, and elevation with exact values |
+| [surface-webapp.md](references/surface-webapp.md) | The surface is a dashboard, admin, or data tool: density modes, data display, and expert-tool conventions |
+| [surface-website.md](references/surface-website.md) | The surface is a marketing or brand site: section craft, hero, and the premium to information dial |
+| [make-responsive.md](references/make-responsive.md) | Adapting an existing desktop-oriented UI to mobile and tablet breakpoints |
+| [design-accessibility-floors.md](references/shared/design-accessibility-floors.md) | Step 5: zoom, reflow, target size, and reduced-motion floors |
+
 ## Common Rationalizations
 
 | Rationalization | Reality |

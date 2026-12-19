@@ -79,6 +79,8 @@ Source: [SPEC.md, discovery findings, other inputs]
 
 ### Step 3: Make Requirements and Criteria Testable
 
+For outcome and metric choices, read `references/outcomes-and-opportunities.md` and `references/metrics-and-measurement.md` before writing the table.
+
 - A requirement describes a user outcome ("A student can resume the last unfinished session in one action"), not a component ("Add a Resume button").
 - Each requirement gets an ID (R1, R2, ...) that later artifacts cite. A design element with no requirement is a candidate for removal.
 - A success criterion names a behavior and a way to measure it. "Users like it" is not a criterion. "Median time from login to first answered question under 20 seconds" is.
@@ -103,6 +105,17 @@ List what is **explicitly out**. Silence on scope is how designs grow. If the us
 ### Step 6: Confirm With the User
 
 Present the brief and wait for explicit approval before proceeding. Treat hedged replies as not approved. On approval, set `Status: approved`. Later changes to requirements go through this document, not around it.
+
+## Supporting References
+
+These carry the depth behind the brief. Load only the one the current step needs.
+
+| File | Read it when |
+|---|---|
+| [intake.md](references/intake.md) | Step 1, when the request arrives with no brief: infer from the repo first, ask only what the owner alone knows, and show options instead of asking for taste |
+| [outcomes-and-opportunities.md](references/outcomes-and-opportunities.md) | Step 3, when success criteria or requirements are really activities, or the opportunity space is unclear |
+| [metrics-and-measurement.md](references/metrics-and-measurement.md) | Step 3, choosing measures (HEART, task success, time on task) and setting baselines and targets |
+| [value-proposition.md](references/value-proposition.md) | The problem statement is fuzzy about what the product promises and to whom |
 
 ## Common Rationalizations
 

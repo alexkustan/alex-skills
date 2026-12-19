@@ -74,6 +74,8 @@ Limit the decisions that need to be remembered: fewer, stronger choices outlast 
 
 ### Step 5: Screen for Generic Defaults
 
+Read `references/shared/anti-defaults.md` and scan `references/shared/ai-design-tells.md` before screening.
+
 Go through the "Generic Output Patterns" list in `references/shared/visual-quality-checklist.md`. Each pattern that appears must be either **removed**, or **kept as a recorded decision** with a reason tied to the brief. A pattern that was never decided is the default speaking.
 
 Also apply the squint test to a rough layout of the most important screen: is the most important element still the most prominent, and is hierarchy built from several levers (weight, color, space) rather than size alone?
@@ -81,6 +83,17 @@ Also apply the squint test to a rough layout of the most important screen: is th
 ### Step 6: Record the Direction
 
 Write `## Visual Direction` in `DESIGN.md`: the references (with URLs and extracted attributes), the options considered, the chosen direction and why, the decisions from Step 4, the generic-pattern screening result, and the user's approval. Mark approval explicitly, since later tokens and layouts depend on it.
+
+## Supporting References
+
+Direction contract, conventions, and the catalogs of generic defaults.
+
+| File | Read it when |
+|---|---|
+| [visual-direction.md](references/visual-direction.md) | Steps 1-4: register, visitor mode, change depth, concept, and the direction contract that names the lane and dimensions |
+| [conventions.md](references/conventions.md) | Step 4: style dimensions and lanes for the product type, with each lane's fail-if list |
+| [anti-defaults.md](references/shared/anti-defaults.md) | Step 5: the catalog of generated-look defaults, the predict-then-refuse procedure, and system-level fixes |
+| [ai-design-tells.md](references/shared/ai-design-tells.md) | Step 5: the full catalog of about 100 AI design tells to screen against |
 
 ## Common Rationalizations
 

@@ -77,6 +77,14 @@ For each top-5 task, pick a user who is new to the product. Starting from each e
 
 Save the results under `### Information Architecture` in `## Structure` in `DESIGN.md`: the glossary, grouping, navigation decision, screen inventory, and findability results.
 
+## Supporting References
+
+The depth behind the IA steps.
+
+| File | Read it when |
+|---|---|
+| [information-architecture.md](references/information-architecture.md) | Steps 1-5: object and relationship model, domain vocabulary, sitemap, navigation, and naming rules with their defaults |
+
 ## Common Rationalizations
 
 | Rationalization | Reality |

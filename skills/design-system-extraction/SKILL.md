@@ -91,6 +91,15 @@ Default to Adopt. Deviation without a requirement behind it is taste, not design
 
 Add an `## Existing System` section to `DESIGN-BRIEF.md` (or to `DESIGN.md` if the brief is already approved) with: source file paths, the token inventory with usage counts, the component table, the inconsistency list, screenshots paths, and the decision table.
 
+## Supporting References
+
+Worked procedures for reading an existing system.
+
+| File | Read it when |
+|---|---|
+| [design-system-extract.md](references/design-system-extract.md) | Steps 1-4: how another skill pack reads a codebase and writes down what it already decided as a durable artifact, including the output layout |
+| [design-systems.md](references/design-systems.md) | Step 6, when the decision is Extend or Deviate and you need the token, component, and DESIGN.md contract conventions to extend into |
+
 ## Common Rationalizations
 
 | Rationalization | Reality |

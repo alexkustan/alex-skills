@@ -93,6 +93,17 @@ Express the tokens in what the project actually uses: CSS custom properties, the
 
 Write `## Tokens` in `DESIGN.md`: the tables of tokens with contrast results, the dark-mode mapping, and the file paths. Any value in a later component that is not a token is a defect.
 
+## Supporting References
+
+Exact values and construction methods for each scale.
+
+| File | Read it when |
+|---|---|
+| [color.md](references/color.md) | Step 3 and 5: OKLCH palette construction, neutral ramps, state derivation, semantic roles, dark mode, contrast and gamut checks |
+| [typography.md](references/typography.md) | Step 3: type selection, scale, pairing, measure, leading, and display craft with exact defaults |
+| [design-tokens.md](references/design-tokens.md) | Steps 2 and 6: token naming, tiers, platform export formats, and governance |
+| [design-accessibility-floors.md](references/shared/design-accessibility-floors.md) | Step 4: the design-decidable accessibility floors (contrast, target size, focus, motion, color independence) |
+
 ## Common Rationalizations
 
 | Rationalization | Reality |
