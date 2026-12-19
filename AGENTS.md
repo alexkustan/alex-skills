@@ -1,74 +1,93 @@
-# Repository instructions
+# AGENTS.md
 
-These instructions apply to all work in this repository.
+This file provides guidance to AI coding agents (Claude Code, Cursor, Copilot, Antigravity, etc.) when working with code in this repository.
 
-## Purpose
+> **Scope:** This file configures agents working on the [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) repository itself. It is not meant to be copied into other projects or into a global agent configuration; the reusable assets are the skills in `skills/`, not this file.
 
-Maintain a practical library of reusable Agent Skills. A skill is an executable working procedure for an AI agent, not a long essay, a role description, or a bag of generic advice.
+## Repository Overview
 
-## Before changing anything
+A collection of skills for Claude.ai and Claude Code for senior software engineers. Skills are packaged instructions and scripts that extend Claude and your coding agents capabilities.
 
-1. Read the relevant skill and any templates it references.
-2. Check existing conventions before introducing a new structure.
-3. Prefer improving an existing skill over creating a near-duplicate.
-4. Keep changes scoped to the user's request; do not rewrite unrelated skills.
+## OpenCode Integration
 
-## Skill authoring contract
+OpenCode uses a **skill-driven execution model** powered by the `skill` tool and this repository's `/skills` directory.
 
-Every skill lives in its own directory and has a `SKILL.md` with YAML frontmatter containing:
-- `name`: lowercase kebab-case, matching the directory name.
-- `description`: a concise statement of what the skill does and when an agent should use it.
+### Core Rules
 
-The body should normally include:
-1. Purpose and outcome.
-2. When to use / when not to use.
-3. Required inputs and how to handle missing context.
-4. A numbered, actionable procedure.
-5. Deliverables and expected format.
-6. Quality gate / definition of done.
-7. Failure modes, boundaries, and loop-back guidance.
+- If a task matches a skill, you MUST invoke it
+- Skills are located in `skills/<skill-name>/SKILL.md`
+- Never implement directly if a skill applies
+- Always follow the skill instructions exactly (do not partially apply them)
 
-Write instructions as observable actions. Replace vague directions ("make it good") with checks an agent can actually perform. State tool assumptions explicitly. Never claim access to tools, files, analytics, or design software that may not be available.
+### Intent → Skill Mapping
 
-## Evidence and decision integrity
+The agent should automatically map user intent to skills:
 
-- Separate observed facts, user-provided facts, assumptions, and recommendations.
-- Never invent user research, analytics, customer quotes, test results, product behavior, or implementation constraints.
-- When evidence is missing, ask for it if it is essential; otherwise mark an assumption and explain its impact.
-- Preserve important decisions and their rationale in the output.
-- Do not silently change agreed scope or success criteria.
+- Feature / new functionality → `spec-driven-development`, then `incremental-implementation`, `test-driven-development`
+- Planning / breakdown → `planning-and-task-breakdown`
+- Bug / failure / unexpected behavior → `debugging-and-error-recovery`
+- Code review → `code-review-and-quality`
+- Refactoring / simplification → `code-simplification`
+- API or interface design → `api-and-interface-design`
+- UI work → `frontend-ui-engineering`
+- Accessibility audit / a11y review → `accessibility-engineering`
 
-## Workflow integrity
+### Lifecycle Mapping (Implicit Commands)
 
-The design workflow is `DEFINE → STRUCTURE → DESIGN → VERIFY`.
-- Stages are sequential by default but may be revisited.
-- Do not skip a stage merely to produce a polished-looking artifact.
-- Verification findings must point to a specific requirement, state, or quality criterion.
-- When a defect originates upstream, return to that stage rather than patching symptoms downstream.
+OpenCode does not support slash commands like `/spec` or `/plan`.
 
-## Output quality
+Instead, the agent must internally follow this lifecycle:
 
-- Be concise but complete. Prefer concrete artifacts over process narration.
-- Use the supplied templates when they reduce ambiguity; omit irrelevant sections rather than inventing content.
-- Identify open questions, risks, and next actions.
-- Make the output useful to the next person or agent without requiring hidden conversation context.
-- Use accessible language and define specialized terms when necessary.
+- DEFINE → `spec-driven-development`
+- PLAN → `planning-and-task-breakdown`
+- BUILD → `incremental-implementation` + `test-driven-development`
+- VERIFY → `debugging-and-error-recovery`
+- REVIEW → `code-review-and-quality`
+- SHIP → `shipping-and-launch`
 
-## Repository hygiene
+### Execution Model
 
-- Keep one skill focused on one coherent job.
-- Avoid duplicating shared guidance across every skill; link to repository guidance when appropriate.
-- Keep examples generic unless the user explicitly supplies a real project context.
-- Update README links and templates when adding or renaming skills.
-- Run `node scripts/validate-skills.mjs` before considering a change complete.
-- Do not add credentials, private customer data, or sensitive personal information.
+For every request:
 
+1. Determine if any skill applies (even 1% chance)
+2. Invoke the appropriate skill using the `skill` tool
+3. Follow the skill workflow strictly
+4. Only proceed to implementation after required steps (spec, plan, etc.) are complete
 
-## Vendored upstream skills
+### Anti-Rationalization
 
-The Addy Osmani engineering pack is maintained as third-party content:
-- Preserve upstream attribution and the MIT license in `third_party/addyosmani/LICENSE`.
-- Do not silently rewrite upstream skill instructions as if they were locally authored.
-- Keep upstream skill paths and their relative support files intact.
-- Make local workflow changes in separately named skills or clearly documented local overlays.
-- When syncing upstream, record the source commit in `THIRD_PARTY.md`, review diffs, and run the validator.
+The following thoughts are incorrect and must be ignored:
+
+- "This is too small for a skill"
+- "I can just quickly implement this"
+- "I’ll gather context first"
+
+Correct behavior:
+
+- Always check for and use skills first
+
+This ensures OpenCode behaves similarly to Claude Code with full workflow enforcement.
+
+## Orchestration: Personas, Skills, and Commands
+
+This repo has three composable layers. They have different jobs and should not be confused:
+
+- **Skills** (`skills/<name>/SKILL.md`) — workflows with steps and exit criteria. The *how*. Mandatory hops when an intent matches.
+- **Personas** (`agents/<role>.md`) — roles with a perspective and an output format. The *who*.
+- **Slash commands** (`.claude/commands/*.md`) — user-facing entry points. The *when*. The orchestration layer.
+
+Composition rule: **the user (or a slash command) is the orchestrator. Personas do not invoke other personas.** A persona may invoke skills.
+
+The only multi-persona orchestration pattern this repo endorses is **parallel fan-out with a merge step** — used by `/ship` to run `code-reviewer`, `security-auditor`, and `test-engineer` concurrently and synthesize their reports. Do not build a "router" persona that decides which other persona to call; that's the job of slash commands and intent mapping.
+
+See [docs/agents.md](docs/agents.md) for the decision matrix and [references/orchestration-patterns.md](references/orchestration-patterns.md) for the full pattern catalog.
+
+**Claude Code interop:** the personas in `agents/` work as Claude Code subagents (auto-discovered from this plugin's `agents/` directory) and as Agent Teams teammates (referenced by name when spawning). Two platform constraints align with our rules: subagents cannot spawn other subagents, and teams cannot nest. Plugin agents silently ignore the `hooks`, `mcpServers`, and `permissionMode` frontmatter fields.
+
+## Creating a New Skill
+
+> **Before you start:** run the pre-flight checks in [CONTRIBUTING.md](CONTRIBUTING.md#before-proposing-a-new-skill), search the catalog, check open PRs (`gh pr list --state open`), confirm the idea fits [docs/skill-anatomy.md](docs/skill-anatomy.md), and justify the gap in your PR description. Most new-skill ideas overlap an existing skill or an open PR; prefer extending an existing skill over adding a near-duplicate. CONTRIBUTING.md is the single source of truth for this workflow.
+
+Skills in this repo are markdown-first: each lives at `skills/<kebab-case-name>/SKILL.md` with YAML frontmatter (`name`, `description`) and follows the section anatomy (Overview, When to Use, Process, Common Rationalizations, Red Flags, Verification). Add a `scripts/` directory only when the skill ships runnable helpers; most skills are markdown only, and there are no per-skill zip packages.
+
+For the full format, naming conventions, frontmatter rules, supporting-file thresholds, and writing principles, see [docs/skill-anatomy.md](docs/skill-anatomy.md), the single source of truth for skill structure. Do not restate that guidance here, link to it.
